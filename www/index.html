@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e7c7b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Ftiziatriya — 50 masala, 2 kunda yodlash</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{
+  --bg:#f4f7fb; --card:#fff; --ink:#0f1f33; --muted:#5b6b82;
+  --teal:#0e7c7b; --teal2:#0aa5a3; --blue:#1a56db; --amber:#f59e0b;
+  --red:#dc2626; --green:#16a34a; --line:#e2e8f0; --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;letter-spacing:-.02em}
+.logo span{color:var(--teal)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#eef6f6;border:1px solid #cfe8e8;color:#0b5f5e;padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn.ghost{background:#fff}
+.btn.small{padding:6px 10px;font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.hero{background:linear-gradient(135deg,#0e7c7b,#1a56db);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.hero h1{margin:0 0 8px;font-size:28px;line-height:1.15;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.92;max-width:760px;line-height:1.6}
+.hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:16px;margin-top:16px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px}
+.stat b{font-size:22px}
+.progress{height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden;margin-top:8px}
+.progress>i{display:block;height:100%;background:#fff;width:0%}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.plan-card h3{margin:0 0 8px;font-size:16px}
+.plan-card ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.7;font-size:14px}
+.formulas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:860px){.formulas{grid-template-columns:1fr}}
+.formula{background:#fff;border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:var(--radius);padding:14px}
+.formula.amber{border-left-color:var(--amber)}
+.formula.blue{border-left-color:var(--blue)}
+.formula h4{margin:0 0 6px;font-size:14px}
+.formula code{background:#f1f5f9;padding:2px 6px;border-radius:6px;font-weight:800}
+.formula p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:980px){.groups{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.groups{grid-template-columns:1fr}}
+.gcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;cursor:pointer}
+.gcard:hover{border-color:#cbd5e1;box-shadow:0 6px 18px rgba(15,31,51,.06)}
+.gcard h4{margin:0 0 4px;font-size:15px}
+.gcard .nums{font-size:12px;color:var(--muted);font-weight:700}
+.gcard .mn{margin-top:8px;background:#fff7ed;border:1px dashed #fed7aa;color:#7c2d12;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.5}
+.gcard .keys{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.6}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.tab{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input,.toolbar select{border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-size:14px;background:#fff;min-width:0}
+.toolbar input{flex:1;min-width:200px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.card-head{padding:12px 14px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.card-head b{font-size:15px}
+.badge{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#eef2ff;color:#3730a3;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.card-body{padding:12px 14px}
+.case{font-size:13.5px;color:#334155;line-height:1.65;background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:10px 12px}
+.diag{margin-top:10px;font-weight:800;color:#0f766e;font-size:14px;line-height:1.5}
+.qs{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}
+.answers{margin-top:10px;display:none}
+.answers.open{display:block}
+.ans{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:#fff}
+.ans b{font-size:12px;color:var(--teal);letter-spacing:.04em}
+.ans p{margin:4px 0 0;font-size:13.5px;line-height:1.6}
+.ans .copy{margin-top:6px}
+.card-foot{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.learned{font-size:13px;font-weight:700;color:var(--muted)}
+.learned.done{color:var(--green)}
+.flash-wrap{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.flash{perspective:1200px;min-height:340px}
+.flash-inner{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;transition:transform .5s}
+.flash-inner.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;overflow:auto}
+.face.front{background:linear-gradient(135deg,#f0fdfa,#eff6ff);border:1px solid #ccfbf1}
+.face.back{background:#0f1f33;color:#fff;transform:rotateY(180deg)}
+.face h3{margin:0 0 8px}
+.face p{line-height:1.7;font-size:14px}
+.exam{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.exam textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:inherit;font-size:14px}
+.cheat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.cheat table{width:100%;border-collapse:collapse;font-size:13px}
+.cheat th,.cheat td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.cheat th{background:#f8fafc}
+.footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px;line-height:1.7}
+@media print{
+  .topbar,.tabs,.toolbar,.no-print{display:none!important}
+  body{background:#fff}
+  .wrap{padding:0}
+  .hero{border-radius:0}
+  .card,.gcard,.plan-card,.formula{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-in">
+  <div class="logo">Ftiziatriya <span>• 50 masala</span></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="pill" id="progressPill">Yodlangan: 0 / 50</span>
+    <button class="btn small primary" id="installBtn" style="display:none">📲 Telefonga o'rnatish</button>
+    <button class="btn small" onclick="window.print()">🖨 Chop etish</button>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>50 ta masala emas — 12 ta guruh yodla.<br>Imtihonda 3 tasi tushadi.</h1>
+    <p>Qattiq yozilganidek yozmasang baho qo‘ymaydi deyishyapti — shuning uchun bu sahifada har bir javob <b>docx dagi so‘zma-so‘z</b> ko‘rinadi. Avval guruhni tan, keyin shu guruhdagi barcha masalalar bir xil shablon bilan yopiladi. 2 kunda 50 tani emas, 12 ta mnemonika + 3 ta universal formulani yodlasang yetadi.</p>
+    <div class="hero-grid">
+      <div class="stat">
+        <div style="display:flex;justify-content:space-between;align-items:center"><b id="pct">0%</b><span>progress</span></div>
+        <div class="progress"><i id="bar"></i></div>
+        <p style="margin:8px 0 0;font-size:13px;opacity:.9">Kartani ochib “Yodladim” deb belgila. Qiyinlarini qayta ko‘r.</p>
+      </div>
+      <div class="stat">
+        <b>Eng muhim 3 formula</b>
+        <p style="margin:6px 0 0;font-size:13px;line-height:1.7">1) I toifa: <b>H 0,4 R 0,15 Z 0,4 E 0,25</b><br>2) Tekshiruv: UQT + UST + balg‘am MBT + MSKT<br>3) Taktika: TFD + ftiziatr + SES + kontaktlar</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <div class="plan-card">
+      <h3>📅 1-kun — Asos (6 soat)</h3>
+      <ul>
+        <li><b>Ertalab (2 soat):</b> Guruh 1–4 (Limfa, Kompleks, Intoksikatsiya, Mantu/Viraj) — 13 masala. Har birini 3 marta o‘qib, javobni yopib yoz.</li>
+        <li><b>Kechqurun (2 soat):</b> Guruh 5–7 (Miliar, O‘choqli, Yallig‘langan) — 17 masala. Yallig‘langan 9 ta bir xil, shablonni yodla.</li>
+        <li><b>Kecha (1 soat):</b> Flashcard rejimida 30 ta kartani aralashtirib o‘t. “Qiyin” deb belgilaganingni qayta ko‘r.</li>
+        <li><b>Yotishdan oldin:</b> 3 ta universal formulani 5 marta yozib chiq.</li>
+      </ul>
+    </div>
+    <div class="plan-card">
+      <h3>📅 2-kun — Takrorlash + simulyatsiya (5 soat)</h3>
+      <ul>
+        <li><b>Ertalab (2 soat):</b> Guruh 8–12 (Tuberkulyoma, Kavernöz, Fibroz-kavernöz, Sirrotik, Alohida) — 20 masala.</li>
+        <li><b>Kechqurun (2 soat):</b> “Imtihon simulyatori”da 3 tadan tasodifiy 4–5 marta topshir. Har safar javobni qog‘ozga yoz, keyin asl bilan solishtir.</li>
+        <li><b>Oxirgi 1 soat:</b> Faqat “Qiyin” belgilaganlaringni ko‘r. Shpargalkalarni chop etib, yotishdan oldin 1 marta o‘qi.</li>
+        <li><b>Qoida:</b> Tashxisni 1 qatorda to‘liq yoz (o‘pka + bo‘lak + shakl + bosqich + BK). Ballning 30%i shu qatorda.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formulas">
+    <div class="formula">
+      <h4>💊 Davolash I toifa — 15 ta masalada chiqadi</h4>
+      <p><code>H 0,4 R 0,15 Z 0,4 E 0,25</code><br>Bir marta yodlasang, 15 ta masalada ball olasan. 50-masalada ham shu: “3 tabletka H 0,4 R 0,15 kuniga har kuni (5–6 oy)”.</p>
+    </div>
+    <div class="formula amber">
+      <h4>🔬 Tekshiruv shabloni</h4>
+      <p><b>UQT, UST, balg‘amni MBTga</b> (bakterioskopik + bakteriologik), <b>MSKT</b>, <b>2 TB Mantu</b>, <b>Diaskin</b>. BK topilmasa: <b>GeneXpert / HAIN / MGIT / BACTEC-960</b>.</p>
+    </div>
+    <div class="formula blue">
+      <h4>🏥 Taktika shabloni</h4>
+      <p><b>TFDga yuborish, ftiziatr maslahati</b>, kontaktlarni tekshirish, <b>SES bilan epidemiyaga qarshi</b> tadbirlar. BK+ bo‘lsa — shoshilinch statsionar.</p>
+    </div>
+  </div>
+
+  <h2 style="margin:22px 0 4px">12 guruh — mnemonikalar bilan</h2>
+  <p style="margin:0;color:var(--muted);font-size:14px">Guruhni bos — shu guruhdagi kartalar filtrlanadi. Har bir guruhda “yodlash so‘zi” bor.</p>
+  <div class="groups" id="groups"></div>
+
+  <div class="tabs no-print">
+    <button class="tab active" data-tab="cards">📋 Barcha 50 karta</button>
+    <button class="tab" data-tab="bydisease">🫁 Kasalliklar bo'yicha tartibli</button>
+    <button class="tab" data-tab="write">✍️ Yozish rejimi</button>
+    <button class="tab" data-tab="flash">🃏 Flashcard</button>
+    <button class="tab" data-tab="exam">🎓 Imtihon simulyatori (3 ta)</button>
+    <button class="tab" data-tab="cheat">⚡ Shoshilinch shpargalka</button>
+  </div>
+
+  <div id="tab-cards">
+    <div class="toolbar no-print">
+      <input id="q" placeholder="Qidirish: masalan, “kavernoz”, “Mantu”, “№ 21”...">
+      <select id="gf"><option value="">Barcha guruhlar</option></select>
+      <button class="btn" id="expandAll">Hammasini och</button>
+      <button class="btn" id="collapseAll">Yop</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+
+  <div id="tab-bydisease" style="display:none">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px">
+      <h3 style="margin:0 0 6px">🫁 Kasalliklar bo'yicha tartibli — chalg'imasdan yozish uchun</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px">50 ta masala 12 ta kasallikka ajratilgan. Har bir kasallik ichida masalalar tartib bilan. Bitta kasallikni tugatib, keyingisiga o't — adashmaysan. Har bir javobni bosib nusxalab olishing mumkin.</p>
+      <div class="toolbar no-print">
+        <select id="diseaseJump"><option value="">Kasallikka o'tish...</option></select>
+        <button class="btn" onclick="window.print()">🖨 Hammasini chop etish</button>
+      </div>
+      <div id="byDisease"></div>
+    </div>
+  </div>
+
+  <div id="tab-write" style="display:none">
+    <div style="background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px">
+      <h3 style="margin:0 0 6px">✍️ Yozish rejimi — katta harf, bitta-bitta</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Qog'ozga yozib chiqish uchun: bitta masala katta ko'rinadi, javobni bosib ochasan, nusxalaysan. Keyingi tugmasi bilan tartib bilan yurasan.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center" class="no-print">
+        <button class="btn" id="wPrev">← Oldingi</button>
+        <span class="pill" id="wPos">1 / 50</span>
+        <button class="btn primary" id="wNext">Keyingi →</button>
+        <select id="wJump"></select>
+      </div>
+      <div id="writeBox" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="tab-flash" style="display:none">
+    <div class="flash-wrap">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+        <b>Flashcard — kartani bosib o‘gir</b>
+        <span class="pill" id="flashPos">1 / 50</span>
+      </div>
+      <div class="flash" style="margin-top:12px">
+        <div class="flash-inner" id="flashInner">
+          <div class="face front" id="flashFront"></div>
+          <div class="face back" id="flashBack"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px" class="no-print">
+        <button class="btn" id="fPrev">← Oldingi</button>
+        <button class="btn primary" id="fFlip">O‘girib ko‘r</button>
+        <button class="btn" id="fNext">Keyingi →</button>
+        <button class="btn" id="fShuffle">🔀 Aralashtir</button>
+        <button class="btn" id="fHard">⚠️ Qiyin</button>
+        <button class="btn" id="fEasy">✅ Yodladim</button>
+      </div>
+      <p style="color:var(--muted);font-size:13px;margin:10px 0 0">Maslahat: avval faqat oldini o‘qib, tashxisni ichingda ayt, keyin o‘girib tekshir. 3 marta to‘g‘ri aytsang — yodlangan.</p>
+    </div>
+  </div>
+
+  <div id="tab-exam" style="display:none">
+    <div class="exam">
+      <h3 style="margin:0 0 6px">Imtihon simulyatori — 3 ta tasodifiy masala</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:14px">Har bir masalaga javobni avval o‘zing yoz (qog‘ozga yoki shu yerga), keyin “Asl javobni ko‘r”ni bosib solishtir. Qattiq yozilganidek yoz — imtihonda ham shunday yozasan.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+        <button class="btn primary" id="newExam">🎲 Yangi 3 ta tanlash</button>
+        <span class="pill" id="examInfo">Tayyor</span>
+      </div>
+      <div id="examList" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div id="tab-cheat" style="display:none">
+    <div class="cheat">
+      <h3 style="margin:0 0 8px">⚡ Shoshilinch shpargalka — tashxislar bir qarashda</h3>
+      <p style="margin:0 0 12px;color:var(--muted);font-size:13px">Chop etib, imtihondan oldin 10 daqiqa o‘qi. Chapda — kalit belgi, o‘ngda — to‘liq tashxis.</p>
+      <div style="overflow:auto"><table id="cheatTable"></table></div>
+      <h4 style="margin:16px 0 6px">UQT jadvali (49-masa)</h4>
+      <table>
+        <tr><th>Parametr</th><th>Norma</th><th>Faol tuberkulyoz</th></tr>
+        <tr><td>Leykotsitlar</td><td>4,0–9,0×10⁹/l</td><td>9–15×10⁹/l</td></tr>
+        <tr><td>Neytrofillar</td><td>T/Y 1–6%, S/Y 47–72%</td><td>T/Y 9–15%, S/Y 41–78%</td></tr>
+        <tr><td>Limfotsitlar</td><td>19–37%</td><td>10–17%</td></tr>
+        <tr><td>Eozinofillar</td><td>0–5%</td><td>0–1%</td></tr>
+        <tr><td>EChT</td><td>10 mm/soatgacha</td><td>30 mm/soat</td></tr>
+      </table>
+      <h4 style="margin:16px 0 6px">Mantu talqini</h4>
+      <p style="font-size:13px;line-height:1.7;color:#334155">5 yoshgacha — postvaksinal allergiya, 5 yoshdan keyin — postinfeksion allergiya. <b>Viraj</b> = oldingi yildan 6 mm va undan ko‘p oshishi (5-masa: 4 mm → 10 mm). Giperergik = 17 mm va undan katta. Anergiya = og‘ir jarayonda Mantu salbiy (miliar).</p>
+    </div>
+  </div>
+
+  <div class="footer">Manba: “УЗБ 2023 жавобли 08.02.2024.docx” — javoblar so‘zma-so‘z olingan. Omad! 🍀</div>
+</div>
+
+<script>
+const GROUPS=[
+ {id:"limfa",name:"1. Limfa tugunlari",nums:"1, 2, 3, 9",mn:"Yodlash so‘zi: “Bola + ildiz 3 sm + Mantu katta = Limfa”. Ildiz kengaygan, konturi notekis — ko‘krak ichi limfa.",keys:"Kalit: bola, ildiz 3 sm, Korani musbat, limfa tugunlari loviya/yong‘oq kattaligida."},
+ {id:"kompleks",name:"2. Birlamchi kompleks",nums:"4, 10, 12",mn:"Yodlash so‘zi: “Kompleks = O‘choq + Limfa + Yo‘l” (Gon triadasi). Pnevmonik bosqich — o‘pka ichida katta nogomogen soya.",keys:"Kalit: pnevmoniya davosi samarasiz, kontakt bor, nogomogen soya + ildiz yallig‘langan."},
+ {id:"intoks",name:"3. Intoksikatsiya",nums:"6, 7, 8",mn:"Yodlash so‘zi: “O‘pka toza, bola ozg‘in”. Rentgen toza, lekin Mantu 15–18 mm, bola ozg‘in, kechqurun subfebril.",keys:"Kalit: o‘pka maydonlari toza, ildiz biroz kengaygan, Traviata/Korani, Mantu 15–18."},
+ {id:"mantu",name:"4. Mantu / Viraj",nums:"5, 11",mn:"Yodlash so‘zi: “5 yoshgacha em, keyin infeksiya”. Viraj = 6 mm dan ko‘p oshishi. 5-masa: 4→10 mm = Viraj.",keys:"Kalit: BSJ chandig‘i bor, shikoyat yo‘q, Mantu dinamikasi. Postvaksinal vs postinfeksion."},
+ {id:"miliar",name:"5. Miliar / Tarqoq",nums:"13, 14, 15, 16",mn:"Yodlash so‘zi: “Tariq donalari”. Ikkala o‘pkada mayda bir xil donalar, 39–40°, Mantu anergiya (salbiy).",keys:"Kalit: tariqsimon o‘choqlar, ikkala o‘pka, og‘ir ahvol, qorin tifi bilan adashtiriladi."},
+ {id:"ochoqli",name:"6. O‘choqli",nums:"18, 19, 20, 50",mn:"Yodlash so‘zi: “1 sm gacha, shikoyat yo‘q”. Fluorografiyada topilgan, yuqori segmentda kichik soyalar.",keys:"Kalit: 1 sm gacha, yuqori segment, shikoyat yo‘q, I toifa H R Z E."},
+ {id:"yallig",name:"7. Yallig‘langan (eng ko‘p!)",nums:"21–29 (9 ta)",mn:"Yodlash so‘zi: “Yog‘li soya + teshik + atrofi donalar”. Nogomogen + yorug‘lanish (parchalanish) + atrofi o‘choqlar.",keys:"Kalit: nogomogen soya, yorug‘lanish joylari, atrofi o‘choqlar, ildiz yallig‘langan. BK +/−/?"},
+ {id:"tuber",name:"8. Tuberkulyoma",nums:"30, 31, 32, 33",mn:"Yodlash so‘zi: “Dumaloq 3 sm, aniq kontur”. Shikoyat yo‘q, yumaloq fokus, zich qo‘shimchalar.",keys:"Kalit: dumaloq 3–3,5 sm, aniq kontur, shikoyat yo‘q. Faol bo‘lsa yorug‘lanish bor."},
+ {id:"kavernoz",name:"9. Kavernöz",nums:"34–38",mn:"Yodlash so‘zi: “Halqa + amforik nafas”. Halqasimon soya + amforik nafas = kavernöz.",keys:"Kalit: halqasimon soya, amforik nafas, BK 3+ bo‘lishi mumkin."},
+ {id:"fibroz",name:"10. Fibroz-kavernöz",nums:"39–44",mn:"Yodlash so‘zi: “Qalin halqa + o‘pka kichraygan”. Fibroz + qalin devorli bo‘shliq + o‘pka hajmi kichraygan, siljigan.",keys:"Kalit: qalin devor, fibroz, o‘pka kichraygan, ko‘ks oralig‘i siljigan, qon tuflash."},
+ {id:"sirrotik",name:"11. Sirrotik",nums:"45–47",mn:"Yodlash so‘zi: “Majnuntol + deformatsiya”. Ildiz majnuntol shaklida tortilgan, ko‘krak deformatsiyalangan.",keys:"Kalit: majnuntol, deformatsiya, o‘pka kichraygan, uzoq yillik anamnez, BK ko‘pincha −."},
+ {id:"alohida",name:"12. Alohida",nums:"17, 48, 49",mn:"Yodlash so‘zi: “Ovoz yo‘q = Hiqildoq, Suyuqlik = Plevrit, Qon = UQT”.",keys:"17: ovoz yo‘q, tomoq og‘rig‘i → hiqildoq. 48: suyuqlik, nafas eshitilmaydi → plevrit. 49: UQT jadval."},
+];
+const DATA=[{"num": 1, "group": "limfa", "diag": "Ko'krak ichi limfa tugunlari tuberkulyozi, yallig'langan shakli", "case": "Bola 8 yoshda. Shikoyatlari haroratning subfebril va febril darajaga koʻtarilishi, umumiy holsizlik, tunda terlash, 1 oy davomida paroksizmal yoʻtal (bitonal). Obʻektiv: umumiy ahvoli oʻrtacha ogʻirlikda, terisi oqargan, nam. Periferik limfa tugunlari loviya kattaligida kattalashgan va zich. Auskultatsiyada: ikkala Oʻpkada dagʻal nafas fonida bronxial nafas seziladi. Jigar va taloq kattalashgan. Rentgenologik: oʻng tomonlama ildiz diametri 3 sm gacha kengaygan, konturlari notekis.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari kerak?", "UQTdagi qanday laboratoriya oʻzgarishlar tuberkulyoz kasalligi jarayoniga xos?", "Tekshiruv maʻlumotlariga asoslanib, sizning klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish  kerak?", "UDM shifokorining taktikasini koʻrsating."], "answers": ["Umumiy qon tahlili, 2 TB bilan Mantu sinamasi, balgʻamni MBTga tekshirish, koprologiya, bronxoskopiya", "UQTda: oʻrtacha leykotsitoz, leykoformulaning chapga siljishi, limfopeniya,  ECHTni oʻrtacha tezlashishi", "Koʻkrak ichi limfa tugunlari tuberkulyozi, yalligʻlangan shakli", "Limfogranulomatoz, yuqumli mononuklyoz, gijjalar invaziyasi.", "TFDga yoʻllanma berish, ftiziatr koʻrigi. Statsionar davolash."]}, {"num": 2, "group": "limfa", "diag": "Ko'krak ichi limfa tugunlari tuberkulyozi", "case": "Bola 12 yoshda. Shikoyatlari holsizlik, bezovtalik, ishtahani yoʻqolishi, kechqurun tana haroratining subfebril darajagacha koʻtarilishi, kechasi terlash, quruq paroksizmal  yoʻtal. Obʻektiv: bola ozgʻin, teri turgorligi pasaygan. Periferik limfa tugunlari loviya kattaligida kattalashgan, elastik, yumshoq.  Korani belgisi musbat. Auskultatsiyada: ikkala oʻpkada dagʻal nafas eshitiladi. 2 TB bilan Mantu sinamasida - giperergik reaktsiya. Korani perkutor  belgisiga izoh bering.", "qs": ["Qanday qoʻshimcha tekshirish usullarini oʻtkazish kerak?", "Qoʻshimcha  usullaridan qaysi birining natijasi aniq jarayonning koʻrsatkichi hisoblanadi.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish  kerak?", "Sizning  klinik tashxisingiz."], "answers": ["Korani simptomi - bifurkatsiya limfa tugunlarining holatini aks ettiradi; perkussiyada perkutor tovushning 1-2-3-koʻkrak umurtqalari oʻtkir oʻsiqlari sohasida boʻgʻiqlashishi kuzatiladi.", "Koʻkrak qafasi rentgenogrammasi, UQT , UST", "2 TB bilan Mantu sinamasi , giperergiya", "Limfogranulomatoz, gelmintlar invaziya, yuqumli mononuklyoz", "Koʻkrak ichi limfa tugunlari tuberkulyozi"]}, {"num": 3, "group": "limfa", "diag": "Periferik limfa tugunlari tuberkulyozi", "case": "Bemor 5 yoshda. Shikoyatlari: holsizlik, subfebril isitma, jagʻ osti sohasida shish, giperemiya va ogʻriq. Epidemiologik anamnez: tuberkulyoz infektsiyasi bor bemor bilan kontakda boʻlgan. Obʻektiv: chap jagʻ osti sohasida limfa tugunlari palpatsiya qilinadi, yongʻoq kattaligida kattalashgan, ogʻriqli, elastik konsistensiyaga ega.  Ichki organlar va tizimlar patologiyasiz. UQT va UST patologiyasiz.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari kerak?", "Qoʻshimcha usullardan qaysi biri tashxis qoʻyish uchun koʻproq koʻrsatkich hisoblanadi?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazamiz?", "Asoslashtirilgan  klinik tashxisingiz.", "UDM shifokorining taktikasi."], "answers": ["UQT, balgʻamni MBTga tekshirish, koʻkrak qafasi  rentgenogrammasi, koʻkrak qafasining KT, 2 TB bilan Mantu sinamasi, UTT va limfa tugunlari biopsiyasi", "limfa tugunlaridan olingan punktatni MBT uchun  tekshirish , sitologiya", "Limfogranulomatoz, surunkali tuberkulyoz intoksikatsiyasi, leykemiya, yuqumli mononuklyoz", "Periferik limfa tugunlari tuberkulyozi", "TFDga yuborish, ftiziatr maslahati."]}, {"num": 4, "group": "kompleks", "diag": "Birlamchi tuberkulyoz kompleksi (pnevmonik bosqichi)", "case": "Oʻsmir 16 yoshda. 2 oydan beri isitmaning subfebril ko‘tarilishi, balg‘amli yo‘tal, kechasi terlash, ishtahaning  yo‘qolishi, vazn yo‘qotishga shikoyat qiladi. Bemor 1 oy davomida pnevmoniyaga qarshi nospetsefik davo olgan, effekt boʻlmagan. Epidemiologik anamnez: tuberkulyoz bilan kasallangan bemor bilan kontaktda boʻlgan. Obʻektiv: umumiy ahvoli oʻrtacha ogʻirlikda, terisi oqargan. Perkussiyada: o‘ng kurak  osti sohasida boʻgʻiq tovush. Auskultatsiya: sust nafas fonida nam xirilashlar eshitiladi. Rentgenologik: oʻng tomonda yuqori boʻlakda oʻpka ildizi bilan keng bogʻlangan aniq pastki konturli nogomogen oʻrtacha intensivlikdagi soyalanish mavjud. Oʻpka ildizi yalligʻlangan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari kerak?", "Nogomogen soyaga  tushuntirish bering.", "Asoslangan klinik tashxisingiz ?", "Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Ushbu patologiyani davolashdan keyin prognoz qanday?"], "answers": ["UQT, balgʻamni MBTga va sezuvchanlikka tekshirish, 2 TB bilan Mantu sinamasi", "nogomogen  soya- yalligʻlanish fonida zichlashish (oʻchoqli soyalar) va yorugʻlanish sohalari (oʻpka toʻqimalarining parchalanishi) dan iborat.", "Birlamchi tuberkulyoz kompleksi (pnevmonik bosqichi)", "Pnevmoniya, tuberkulyoz bronxoadeniti, koʻk yoʻtal, atelektaz", "Agar kompleks terapiya toʻgʻri amalga oshirilsa, natija ijobiy boʻladi"]}, {"num": 5, "group": "mantu", "diag": "5 yoshda \"Viraj\"", "case": "Bola 5 yoshda. Tugʻruqxonada BSJ bilan emlangan, emlashdan keyingi chandiqcha bor. Hech qanday shikoyatlari yoʻq, 2TB bilan Mantu sinamasida : 1 yoshda - 10 mm, 2 yoshda - 8 mm, 3 yoshda - 6 mm, 4 yoshda - 4 mm, 5 yoshda - 10 mm. Tuberkulin sinamasini sharhlang.", "qs": ["5 yoshda 10 mm boʻlgan Mantu reaktsiyasi birlamchi tuberkulyoz jarayonining koʻrsatkichi boʻlishi mumkinmi?", "Tekshiruv rejasini tuzing.", "Asoslangan klinik tashxisingiz", "UDM shifokorining taktikasi."], "answers": ["5 yoshgacha postvaksinal allergiya , 5 yoshdan keyin postinfeksion allergiya", "Ha", "Umumiy qon va siydik tahlili,  koʻkrak qafasi rentgenogrammasi. Bronxlar yuvindisini MBTga tekshirish", "5 yoshda “Viraj”", "TFD da roʻyxatga olish, ftiziatr maslahati, kimyoprofilaktika"]}, {"num": 6, "group": "intoks", "diag": "Tuberkulyozdan zaharlanishning erta davri", "case": "Bola 5 yoshda. Shikoyatlar (onasini soʻziga koʻra): xarakterning oʻzgarishi, holsizlik, injiqlik, yigʻloqilik va kechki paytlarda subfebril isitma. Anamnezidan tez-tez shamollash kuzatilgan. 3 oy oldin tuberkulyoz bilan kasallangan bemor bilan kontakda boʻlgan. Obʻektiv: bola ozgʻin, mushak tonusi pasayagan, Traviata simptomi ijobiy, periferik limfa tugunlari kattalashgan, elastik konsistensiya ega. Oʻpkada, perkussiya va auskultatsiyada patologiyasiz. 2 TB bilan Mantu sinamasi -18 mmli papula. Rentgenologik: oʻpka maydonlari toza, ildizi biroz kengaygan va infiltratsiyalangan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari kerak?", "Sizning asoslashtirilgan klinik tashxisingiz?", "Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Birlamchi tibbiy yordam shifokorining taktikasini va uning tavsiyalarini koʻrsating."], "answers": ["Bakterioskopik, bakteriologik, Diaskin testi", "Tuberkuleadan zaharlanishning erta davri.", "Tonzillit, gelmintlar invaziyasi, tireotoksikoz, vegetonevroz, oʻtkir respirator kasallik.", "TFDga yoʻllanma berish. Ftiziatr konsultatsiyasi, kimyoprofilaktika"]}, {"num": 7, "group": "intoks", "diag": "Tuberkulyoz intoksikatsiyasi erta davri", "case": "Bola 6 yoshda. Shikoyatlari onasining soʻzidan kechqurunlari tana haroratining koʻtarilishiga (37,2 - 37,3 ° C), bolaning kayfiyati va xatti-harakatlaridagi oʻzgarishlarga: asabiylashish, charchoq, yigʻloqilik. Anamnezidan tuberkulyoz bilan kasallangan bemor bilan kontakda boʻlgan. Obʻektiv: ozgʻin, toʻqimalarning turgorligi pasaygan, periferik limfa tugunlari kattalashgan, elastik konsistensiyali. Yurak tonlari boʻgʻiqlashgan. Jigarning biroz kattalashishi. 2 TB bilan Mantu sinamasi -15 mm.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari kerak?", "Jarayonning faolligini aniqlash uchun qanday innovatsion usullarni qoʻllash kerak?", "Sizning asoslashtirilgan klinik tashxisingiz?", "Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Birlamchi tibbiy yordam shifokorining taktikasini koʻrsating."], "answers": ["UQT, UST, qon biokimyoviy tahlili. Dinamikada 2 TB bilan Mantu sinamasi oʻtkazish. Rentgenologik tekshiruv.", "Diaskintest.", "Tuberkulyoz intoksikatsiyasi erta davri.", "Tonzillogen intoksikatsiya, xoletsistit, sinusit, gelmintlar invaziyasi.", "TFDga murojaat qilish, ftiziatr maslahati."]}, {"num": 8, "group": "intoks", "diag": "Surunkali tuberkulyozdan zaharlanish", "case": "Bola 8 yoshda. Onasining shikoyatlari: tez-tez oʻtkir respiratorli infektsiyalar boʻlishi, pnevmoniya, bolaning vazn yoʻqotishi, kechqurun subfebril darajadagi isitma (37,4 - 37,5 ° C), asabiylashish, charchoq. Obʻektiv: ozgʻinlik, toʻqimalarning turgorligi kamaygan, mikropoliadenopatiya aniqlanadi - periferik limfa tugunlari zich konsistensiyaga ega, ogʻriqsiz, bir-biriga yopishishga moyil. Oʻpkada dagʻal nafas, tarqoq quruq xirillashlar mavjud. Taxminiy tashxisning asosiy belgilarini koʻrsating", "qs": ["Tashxisni tasdiqlash uchun qanday maʻlumotlar va tekshiruv usullari kerak?", "Tashxis boʻyicha qanday takliflaringiz bor?", "Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Ushbu bemorni aniqlashda UDM taktikasi."], "answers": ["Bolaning vazn yoʻqotishi, kechki paytlarda subfebril isitma (37,4 - 37,5C), asabiylashish, charchoq, zich konsistensiyali, ogʻriqsiz, birlashgan limfa tugunlarining kattalashishi.", "Anamnezidan - tuberkulyoz bilan kasallangan bemor bilan kontakt haqida maʻlumot, 2 TB bilan Mantu sinamasi, umumiy qon va siydik tahlili. rentgen tomografiya tekshiruvi.", "Surunkali tuberkulyozdan zaharlanish.", "Revmatizm, surunkali pnevmoniya, tonzilogen zaharlanish, jigar va oʻt yoʻllari kasalliklari.", "4-5 oy davomida ikki dori bilan sanatoriy sharoitida spetsefik terapiya."]}, {"num": 9, "group": "limfa", "diag": "Ko'krak ichi limfa tugunlarining tuberkulyozi (o'smasimon shakli)", "case": "Bola 7 yoshda. Tugʻruqxonada BSJ bilan emlangan, emlashdan keyingi chandiq 5 mm. Tuberkulyoz kasalligi bor bemor bilan muloqotda boʻlganligi sababli TFDda  roʻyxatga olingan. Hozirgi vaqtda 2 TB bilan Mantu sinamasida  papula oʻlchami 10 mm. Anamnezidan tez-tez shamollab turgan. Tekshiruv paytida bola hech qanday shikoyat qilmaydi, ichki organlar tekshirilganda patologiya yoʻq. Palpatsiya paytida yuqori guruh periferik limfa tugunlari kattalashgan, elastik, harakatchan, ogʻriqsiz. Koʻkrak qafasi rentgenogrammasida ildizning aniq, tekis kontur bilan kengayishi aniqlanadi. 2 TB bilan Mantu sinamasi javobini talqin qiling.", "qs": ["Tashxisni aniqlashtirish uchun qanday qoʻshimcha tekshirish usullari kerak?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Davolash toifasini aniqlang.", "Bunday vaziyatda birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["10 mm papula  - musbat normergik reaktsiya. Oldingi namuna bilan solishtirish kerak. Papula hajmining oshishi postinfeksion allergiyaning koʻrsatkichidir.", "UQT, UST, balgʻamni MBT ga tekshirish, MSKT.", "Koʻkrak ichi  limfa tugunlarining tuberkulyozi (oʻsmasimon shakli)", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Ftiziatr maslahati uchun TFDga yoʻllanma berish."]}, {"num": 10, "group": "kompleks", "diag": "Birlamchi tuberkulyoz kompleksi pnevmonik bosqichi", "case": "Bola 6 yoshda. Onasining soʻzlaridan shikoyatlari asabiylashish, charchash, yigʻloqilik, kechki paytlarda haroratning subfebril darajada koʻtarilishiga. 2 TB bilan Mantu sinamasida - 18 mm papula. Oilada tuberkulyoz kasalligiga chalingan odam bilan kontakt mavjud. Obʻektiv koʻrikda: Bola ozgʻin. Teri toza, mushaklarning turgorligi kamaygan, limfa tugunlari kattalashgn va yumshoq, elastik konsistensiyaga ega . Rentgenogrammasida: 2- Oʻpka maydonida  barcha zonalarni  egallagan, noaniq konturli ildiz bilan  keng bogʻlangan fokussimon soya aniqlanadi. Ildiz yaligʻlangan. 2 TB bilan Mantu sinamasini  baholang. Sizning taxminiy klinik tashxisingiz.", "qs": ["Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Birlamchi tibbiy yordam shifokorining taktikasi", "Davolash toifasini aniqlang."], "answers": ["Musbat giperergik reaktsiya.", "Birlamchi tuberkulyoz kompleksi pnevmonik bosqichi.", "Tonzillogen intoksikatsiya, surunkali gepatoxoletsistit, sinusit, gelmintlar invaziyasi.", "TFDga murojaat qilish, ftiziatr maslahati.", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25"]}, {"num": 11, "group": "mantu", "diag": "Postvaksinal allergiya", "case": "Bola 8 yoshda. 7 yoshda qayta emlangan, emlashdan keyingi chandiq bor. Ommaviy tuberkulindiagnostika oʻtkazilganda, 2 TB bilan Mantu sinamasi natijasida 16 mm papula paydo boʻldi. 2 TB bilan Mantu sinamasi takrorlanganda, natija 12 mm papula.", "qs": ["16 mm papula boʻlgan Mantu sinamasi natijasi birlamchi tuberkulyozning koʻrsatkichi boʻlishi mumkinmi?", "Birlamchi tibbiy yordam shifokorining taktikasi.", "Tuberkulin testlari natijasining talqini.", "Sizning asoslashtirilgan klinik tashxisingiz."], "answers": ["Boʻlishi mumkin, chunki Mantu sinamasining natijasi 16 mm papula normergik reaktsiya, ammo giperergikga yaqin.", "Bolani toʻliq tekshirish va intoksikatsiya belgilari boʻlmasa, sinamani takrorlash", "Mantu tuberkulin sinamasi 2 oy oʻtgach takroriy oʻtkazilganda - 12 mm papula (reaktsiya 4 mm ga kamaygan)", "Postvaksinal allergiya."]}, {"num": 12, "group": "kompleks", "diag": "Birlamchi tuberkulyoz kompleksi (pnevmonik bosqichi)", "case": "Bemor 14 yoshda. Yoʻtal, subfebril darajadagi isitma, holsizlik, ishtahani pasayishi shikoyatlari bilan shifoxonaga yotqizilgan. Tekshiruvda: oʻng oʻpkaning oʻrta qismlarida perkussiyada perkutor tovushining qisqarishi aniqlanadi, auskultatsiyada - mayda va oʻrta nam pufakchali xirillashlar eshitiladi. Rentgenogrammada: oʻng oʻpka ikkinchi maydonida kortikal zonadan oʻpka ildizigacha yirik soyalanish kuzatiladi. Soya noaniq konturli, yorugʻlanish sohali nogomogen xarakterli, ildiz bilan keng bogʻlangan. Tekshiruv rejasini tuzing.", "qs": ["Qanday kasalliklar bilan taqqoslash kerak?", "Olingan qaysi maʻlumotlarga asoslanib, tuberkulyoz haqida oʻylashimiz mumkin.", "Sizning asoslashtirilgan klinik tashxisingiz.", "Diagnostika va kuzatishda birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Tekshiruv rejasi: a) umumiy qon tahlili b) MBT uchun balgʻam tahlili c) 2 TB bilan Mantu sinamasi d) MSKT", "Pnevmoniya, tuberkulyoz bronxoadeniti, bronxial astma", "Yengil intoksikatsiya belgilari, subfebril darajadagi isitma, rentgenogrammadagi oʻzgarishlar asosida", "Birlamchi tuberkulyoz kompleksi (pnevmonik bosqichi).", "TFDda I toifa boʻyicha kuzatish va roʻyxatga olish."]}, {"num": 13, "group": "miliar", "diag": "Miliar o'pka tuberkulyozi yallig'lanish bosqichida. BK abs.", "case": "Bemor tez yordam mashinasida qorin tifi tashxisi bilan yuqumli kasalliklar shifoxonasiga olib kelingan. Og‘ir ahvolda. Shikoyatlari quruq yoʻtal, hansirashga. Tana harorati 39-40 °C, intermittirlovchi xarakterda, taxikardiya. Rentgenologik: ikkala oʻpkada choʻqqidan to diafragmaning gumbazigacha simmetrik, oʻrtacha intensivlikdagi mayda (tariqsimon) oʻchoqli soyalar oʻpkaning susaygan surati fonida joylashgan. Balgʻam tahlilida BK aniqlanmagan. 2 TB bilan Mantu sinasmasi manfiy. Qanday diagnostik belgilar qorin tifi uchun xos emas. Sizning asoslashtirilgan klinik tashxisingiz. Bemorda Mantu sinamasi javobini asoslab bering.", "qs": ["Qanday kasalliklar bilan taqqoslama  tashxis oʻtkazamiz?", "Aniqlangan bemorning oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Quruq yoʻtal, hansirash shikoyatlari. Rentgenologik: ikkala oʻpkada choʻqqidan to diafragmaning gumbazigacha simmetrik, oʻrtacha intensivlikdagi mayda (tariqsimon) oʻchoqli soyalar oʻpkaning susaygan surati fonida joylashgan.", "Miliar oʻpka tuberkulyozi yalligʻlanish bosqichida. BK abs.", "Bunday jarayonning oʻziga xos xususiyati anergiyadir.", "Alveolit, silikoz, sarkoidoz, qorin tifi, bronxoalveolyar rak", "Shoshilinch ravishda tuberkulyoz shifoxonasiga yotqizish . Muloqotda boʻlgan shaxslarni tekshirish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 14, "group": "miliar", "diag": "Miliar o'pka tuberkulyozi yallig'lanish bosqichida. BK abs", "case": "Bemor 19 yoshda. Shikoyatlari tana haroratining 39°C gacha koʻtarilishi, holsizlik, tinch holatda hansirash, quruq yoʻtal,  tunda koʻp terlashga. Anamnezidan u bolaligida tuberkulyozdan davolangan va hisobdan chiqarilgan. Obʻektiv: bemorning rangi oqargan, holati majburiy, terisi nam, ozgʻin. NOS - daqiqada 40ta. Puls - daqiqada 120ta. Perkussiyada butun oʻpka yuzasi boʻylab - timpanit; auskultatsiyada: bir nechta quruq xirillashlar eshitiladi. Bronxlar yuvindisida MBT aniqlanmadi. Rentgenologik: har ikki tomonda, simmetrik joylashgan, koʻproq yuqori boʻlimlarda bir xil turdagi aniq konturli kichik (tariq) oʻchoqli soyalar mavjud . Oʻpka surati susaygan. Gemogramma: leykotsitlar - 11200, limfotsit - 18%, ECHT - 40 mm/soat. 2 TB bilan Mantu sinamasi - manfiy. Rentgenologik oʻzgarishlarga tushuntirish bering. Tashxisni asoslash uchun qanday tekshiruvlar oʻtkazilishi kerak. Sizning asoslashtirilgan klinik tashxisingiz.", "qs": ["Qanday kasalliklar bilan taqqoslama tashxis  oʻtkazamiz?", "Bunday bemorni aniqlaganda birlamchi tibbiy yordam shifokorining vazifalari qanday?"], "answers": ["Tuberkulyoz jarayoni uchun xarakterli: oʻchoqlarning joylashishi  koʻproq yuqori sohalarda, oʻchoqlar kichik, bir xil turdagi va patogenezi tufayli oʻpka suratining susayishi kuzatiladi.", "Balgʻamni MBTga tekshirish (bakterioskopik va bakteriologik), umumiy qon va siydik tahlili, MSKT", "Miliar oʻpka tuberkulyozi yalligʻlanish bosqichida. BK abs", "Oʻpka gemosiderozi, oʻpka karsinomatozi, sepsis, bronxoalveolyar rak", "Tuberkulyoz shifoxonasiga shoshilinch yotqizish."]}, {"num": 15, "group": "miliar", "diag": "Miliar o'pka tuberkulyozi yallig'lanish bosqichida. BK?", "case": "Bemor 18 yoshda. Kasallik oʻtkir shaklda tana haroratining 39ºC gacha koʻtarilishi, hansirash, quruq yoʻtal, terlash bilan boshlangan. Kasallik tarixidan u bolaligida bronxoadenit bilan kasallangan. 5 kishilik oilada yashaydi. Bemorni tekshirganda, umumiy ahvoli ogʻir. Nazolabial uchburchakning siyanozi bor, teri nam. Perkussiyada: Koʻkrakqafasida timpanik tovush, auskultatsiyada tarqoq quruq xirillashlar. Balgʻamni oddiy mikroskopik usul yordamida tekshirganda: BK manfiy. Rentgenologik: ikkala oʻpkaning barcha maydonlarida simmetrik 1-2 mm oʻlchamdagi bir xil turdagi, past intensivlikdagi oʻchoqli soyalar aniqlanadi. Oʻpka surati keskin susaygan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshiruvlar oʻtkazilishi kerak?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazamiz?", "Davolash toifasini aniqlang.", "Bemor oʻchogʻining toifasini aniqlang."], "answers": ["UQT, UST, innovatsion usullardan foydalangan holda MBT uchun balgʻamni tekshirish", "Miliar oʻpka tuberkulyozi yalligʻlanish bosqichida. BK?", "Krupoz pnevmoniya, silikoz, sarkoidoz, alveolit, bronxoalveolyar rak", "Davolashning  I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Oʻchoqning I toifasi"]}, {"num": 16, "group": "miliar", "diag": "O'pka tarqoq tuberkulyozi yallig'lanish va parchalanish bosqichida (o'tkir osti shakli). BK?", "case": "Bemor G., 32 yosh, ogʻir tugʻruqdan keyingi holatda. Yoʻtal, tunda terlash, hansirash paydo boʻldi, harorat 38-39 °C gacha koʻtarilgan. Anamnezidan - 5 yil oldin tuberkulyoz kasalligi bilan kasallangann, tuzalib ketgach, hisobdan chiqarilgan. Obʻektiv: Ahvoli ogʻir. Teri va shilliq pardalar oqargan. NOS - 36ta 1 daqiqada. Perkussiyada: oʻpkada timpanit, auskultatsiyada: dagʻal nafas fonida quruq xirillashlar. Yurak urishi - 112 ta 1 daqiqada. 2 TB bilan Mantu sinamasi - 3 mm papula. Rentgenologik: har ikki tomonda choʻqqidan diafragmagacha oʻrta va past intensivlikdagi kichik va oʻrta kattalikdagi oʻchoqli soyalar mavjud boʻlib, ular asosan yuqori va kortikal sohalarda joylashgan. Oʻmrov osti sohada har ikki tomonda \"muhrlangan\" kavernalar mavjud. Oʻpka surati biroz kuchaygan. 1. Sizning asosli klinik tashxisingiz. 2. “Muhrlangan” kavernalar nima, ularning boshqa kavernalardan farqini ayting.", "qs": ["3.Qanday kasalliklar bilan taqqoslama tashxis oʻtkazamiz?", "4. Bemorning davolash toifasini aniqlang.", "5. Bemor aniqlangan oʻchoqda profilaktika choralari."], "answers": ["Oʻpkalar  tarqoq tuberkulyozi  yalligʻlanish va parchalanish bosqichida (oʻtkir osti shakli). BK?", "Oʻpka toʻqimalarining yaqqol yalligʻlanishisiz kazeoz massalarning erishi natijasida hosil boʻladi.", "Oʻpka gemosiderozi, oʻpka karsinomatozi, sepsis, sarkoidoz 2 bosqich", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Muloqotda boʻlgan shaxslarni tekshirish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 17, "group": "alohida", "diag": "Hiqildoq tuberkulyozi", "case": "Bemor 27 yoshda. Shikoyatlari yutish paytida tomoqdagi ogʻriqlar, ovozning yoʻqolishi, qisqa muddatli quruq yoʻtal, 4 oy davomida subfebril darajadagi isitmaga. Anamnezidan: LOR shifokoriga murojaat qilganda, tekshiruvda hiqildoq va ovoz boylamlarining giperemiyasi, kichik nuqtali boʻrtmachalar aniqlangan. Obʻektiv: umumiy ahvoli oʻrtacha ogʻirlikda. Teri oqargan. Auskultatsiyada: oʻpkalarda vezikulyar nafas.", "qs": ["1. Qanday qoʻshimcha tekshirish usullarini oʻtkazish kerak?", "2. Qanday kasalliklarga shubha qilish mumkin?", "3. Klinik tashxisingizni nima tasdiqlaydi.", "4. Sizning asosli klinik tashxisingiz.", "5. Davolash kategoriyasini aniqlang."], "answers": ["UQT, UST, balgʻamni MBTga va sezuvchanlik uchun tekshirish , umumiy koʻkrak qafasi rentgenogrammasi, bronkoskopiya.", "Koʻk yoʻtal, tuberkulyoz bronxoadeniti, difteriya", "MBT uchun balgʻam va bronxlar yuvindisini tekshirish.", "Hiqildoq tuberkulyozi", "Birinchi toifada 3-4 antibakterial dorilar bilan davolash"]}, {"num": 18, "group": "ochoqli", "diag": "O'choqli tuberkulyoz (faol jarayon)", "case": "Bemor, 28 yosh. Shifokorga kuchayib borayotgan holsizlik, quruq yoʻtal va koʻp terlash bilan murojaat qildi. Obʻektiv: teri nam, ozgʻin. Oʻpkada perkussiyada: oʻpka tovushi, auskultatsiyada: dagʻal nafas. Rentgenologik: ikkala oʻpkaning yuqori qismlarida bir nechta oʻpka suratining biroz kuchayishi fonida oʻrtacha intensivlikdagi noaniq konturli 1 sm gacha boʻlgan soyalar aniqlanadi. Tekshiruv rejasini tuzing. Rentgenologik maʻlumotlarga izoh bering.", "qs": ["Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Tuberkulyoz bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["UQT, UST. Jigar funktsiyasini tekshirish. Balgʻamni MBTga tekshirish. Rentgenogramma.", "Oʻrta intensivlikdagi oʻchoqli soyalar, oʻchoqlar va tomirlar atrofida yalligʻlanish mavjud boʻlib, bu tuberkulyoz jarayoni faolligining rentgenogramma koʻrsatkichi hisoblanadi.", "Bronxopnevmoniya, surunkali bronxit, oʻsmalar, rak metastazlari.", "TFDga yuborish, ftiziatr maslahati."]}, {"num": 19, "group": "ochoqli", "diag": "O'choqli tuberkulyoz (yallig'lanish fazasi)", "case": "Bemor 20 yoshda, fluorografik tekshiruvda aniqlangan. Shikoyati yoʻq. Obʻektiv: ahvoli qoniqarli, oʻpkada perkussiya va auskultatsiyada patologik oʻzgarishlar yoʻq. Rentgenologik: oʻngda, I va II segmentlar sohasida diametri 1 sm gacha boʻlgan, konturlari aniq boʻlmagan, oʻrtacha intensivlikdagi bir nechta soyalar aniqlanadi. Ildiz kengaygan va yalligʻlangan. Rentgenogrammadagi oʻzgarishlarni izohlang. Tekshiruv rejasini tuzing.", "qs": ["Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Davolash toifasini aniqlang.", "Tuberkulyoz bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["1 sm gacha boʻlgan soyalar -bu oʻchoqli soyalar, konturlar notekisligi va oʻrtacha intensivlik jarayonning faolligini tasdiqlaydi.", "UQT,  balgʻamni MBTga tekshirish (bakterioskopik va bakteriologik), MSKT", "Oʻchoqli pnevmoniya, oʻpka raki, vegetonevroz, tireotoksikoz.", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Muloqotda boʻlgan shaxslarni tekshirish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 20, "group": "ochoqli", "diag": "Chap o'pka S1-2 o'choqli tuberkulyozi yallig'lanish fazasida. BK?", "case": "Bemor A. 44 yoshda. Tibbiy koʻrikda fluorogrammada chap oʻpkaning 1 va 2 segmentlarida konturlari aniq boʻlmagan oʻrtacha intensivlikdagi 1 sm gacha boʻlgan soyalar aniqlangan. Shikoyatlari yoʻq. Obʻektiv maʻlumotlar oʻzgarishsiz. Sizning tekshiruv rejangiz. Qanday maʻlumotlar tuberkulyoz jarayonini tasdiqlaydi. Asoslashtirilgan klinik tashxis. Davolash toifasini aniqlang. Birlamchi tibbiy yordam shifokorining taktikasi, bemor oʻchogʻida tuberkulyozni oldini olish usullari.", "qs": [], "answers": ["Umumiy qon va siydik tahlili, BK uchun balgʻam tahlili (bakterioskopik va bakteriologik), MSKT", "Shikoyatlarning yoʻqligi, oʻpkada oʻrta intensivlikdagi oʻchoqlarning mavjudligi, shuningdek ularning yuqori segmentlarda joylashishi", "Chap oʻpka S 1-2  oʻchoqli tuberkulyozi yalligʻlanish fazasida. BK?", "I toifa.  Dezintoksikatsion va umumquvvatlovchi terapiya fonida keng qamrovli TBga qarshi terapiya H 0,4 R 0,15 Z 0,4 E 0,25", "Muloqotda boʻlgan shaxslarni tekshirish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 21, "group": "yallig", "diag": "O'ng o'pka yuqori bo'lagining yallig'langan tuberkulyozi parchalanish va tarqalish davri, BK+.", "case": "Bemor 30 yoshda. 2 yildan beri kasal. Kasalxonada davolangan, rejimni buzgani uchun chiqarilgan. Shikoyatlari balgʻamli yoʻtal, subfebril darajadagi isitma, umumiy holsizlik, kechasi terlash va vaqti-vaqti bilan qon tuflashga. Obʻektiv: umumiy ahvoli oʻrtacha ogʻirlikda, terisi va koʻrinadigan shilliq pardalari oqargan. Perkussiyada: o‘ng Oʻpkaning yuqori bo‘lagida perkutor Oʻpka tovushi bo‘g‘iqlashgan. Auskultatsiyada: ushbu sohada susaygan vezikulyar nafas fonida har xil kattalikdagi nam xirillashlar eshitiladi. Umumiy qon tahlilida: Hb - 105g/l, Leyk.- 12000, limfa - 13%, ECHT - 45 mm/soat. Oddiy mikroskopiya usuli yordamida balgʻamda MBT aniqlangan. Rentgenologik: oʻng Oʻpka yuqori maydonida yorug‘lanish sohalariga ega 2 x 2,5 sm oʻlchamdagi nogomogen soyalanish aniqlanadi, atrofida har xil intensivlikdagi o‘choqli soyalar mavjud. Sizning dastlabki tashxisingiz.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari o‘tkazish kerak?", "Qanday kasalliklar bilan taqqoslama tashxis o‘tkazish kerak?", "UDM shifokorining taktikasini koʻrsating."], "answers": ["Oʻng oʻpka yuqori boʻlagining yallig‘langan tuberkulyozi parchalanish va tarqalish davri, BK+.", "MBTni ABPlarga sezgirligini aniqlash, MSKT", "Pnevmoniya, bronxit, atelektaz va oʻpka raki", "Tuberkulyoz shifoxonasiga shoshilinch yotqizish"]}, {"num": 22, "group": "yallig", "diag": "Chap o'pka yuqori bo'lagining yallig'langan tuberkulyozi parchalanish davri, BK?", "case": "Bemor 35 yoshda. 2 hafta davomida shilimshiq, hidsiz balgʻam ajralib chiqadigan yoʻtaldan, kechqurun haroratning 37,5-38°C gacha koʻtarilishidan, nafas olish qiyinlishuvidan, umumiy holsizlikdan, tunda terlashdan shikoyat qiladi. Maktab yoshidagi bolalari bilan katta oilada yashaydi. Bolalarda 2TB bilan Mantu sinamasi musbat. Rentgenologik: chap Oʻpka yuqori maydoni kortikal zonasida yirik nogomogen strukturali noaniq va notekis konturli, Oʻpka ildizi bilan bog‘langan soyalanish aniqlanadi. Ildiz kengaygan, kattalashgan limfa tugunlari aniqlanadi.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari o‘tkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis o‘tkazish kerak?", "Ushbu bemor o‘chog‘ida qanday davolash va profilaktik choralari o‘tkazish kerak?"], "answers": ["Oddiy va innovatsion usullardan foydalangan holda balgʻamni MBTga tekshirish, UQT, UST.", "Chap oʻpka yuqori boʻlagining yalligʻlangan tuberkulyozi parchalanish davri, BK?", "Nospesifik pnevmoniya, Zaburug‘li pnevmoniya, oʻpka raki.", "Bolalarda tuberkulyoz mavjudligini tekshirish, davolash. O‘choqda SES xodimlari tomonidan epidemiyaga qarshi tadbirlarni oʻtkazish."]}, {"num": 23, "group": "yallig", "diag": "O'ng o'pka yuqori bo'lagining yallig'langan tuberkulyozi yemirilish va tarqalish davri", "case": "Kasallikning boshlanishi asta-sekin ikki oy ichida rivojlangan. Shikoyatlari subfebril darajadagi isitma, umumiy holsizlik, bezovtalikka. Anamnezidan tuberkulyoz bilan ogʻrigan bemor bilan muloqotni rad etadi. Ichki organlarda patologiyalar aniqlanmadi. Gemogramma: leykotsitlar 9000, limfotsitlar 15%, ECHT - 24 mm/soat. Balgʻamda Sil-Nilsen usulida BK aniqlanmadi. 2 TB bilan Mantu sinamasida - 14 mm papula. Rentgen tekshiruvida oʻng oʻpkaning yuqori boʻlagida yorug‘lanish sohalari bor, nogomogen strukturali, oʻrtacha intensivlikdagi, konturlari notekis va atrofida kichik o‘choqli soyalar bo‘lgan fokussimon soya aniqlanadi. Ildiz yallig‘langan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha innovatsion tekshirish usullari o‘tkazish kerak?", "Sizning klinik tashxisingiz qanday?", "Rentgenogrammadagi qanday oʻzgarishlar qoʻyilgan tashxis jarayonining faolligini tavsiflaydi.", "Qanday kasalliklar bilan taqqoslama tashxis o‘tkazish kerak?", "Ushbu bemorning davolanish toifasi va toifa bo‘yicha dorilarni ayting."], "answers": ["MBTni aniqlash uchun Gen - Xpert, bakteriologik - BACTEC-960", "Oʻng oʻpka yuqori boʻlagining yalligʻlangan tuberkulyozi yemirilish va tarqalish davri", "Aniqlangan: soyaning nogomogenligi, oʻrtacha intensivlik, notekis konturlar, yorug‘lanish joylari, tarqalish oʻchoqlari mavjudligi", "Nospesifik pnevmoniya, parchalanish bosqichidagi oʻpka raki, oʻtkir bronxit, zamburug‘li pnevmoniya", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25"]}, {"num": 24, "group": "yallig", "diag": "Ikkala o'pka yallig'langan tuberkulyozi yemirilish davri (kazeoz pnevmoniya)", "case": "Bemor 29 yoshda. Qiyin tugʻruqdan keyingi holat. Shikoyatlari tana haroratining 38-39°C gacha koʻtarilishi, tunda terlash, kam balgʻamli yoʻtal, ogʻir umumiy holsizlik, titroq, katta vazn yoʻqotishga. Anamnezidan tuberkulyoz bilan ogʻrigan eri bilan muloqotda bo‘lgan. Perkussiyada: ikki tomonda, koʻproq oʻngda, perkutor tovushning bo‘g‘iqlashishi. Auskultatsiyada: keskin susaygan vezikulyar nafas, har xil oʻlchamdagi nam xirillashlar eshitiladi. Rentgenologik: ikkala Oʻpkada, ko‘proq o‘ng tomonda yirik nogomogen yorug‘lanish sohalariga ega, atrofida har xil o‘lcham va intensivlikdagi o‘choqli soyalar bo‘lgan infiltrativ tabiatli soyalanish aniqlanadi. Ildiz kengaygan va yallig‘langan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha innovatsion tekshirish usullari o‘tkazish kerak?", "Sizning klinik tashxisingiz qanday?", "Taqqoslama tashxis.", "UDM shifokorining taktikasini belgilang", "Ushbu o‘choqda qanday terapevtik va profilaktik choralar o‘tkazish kerak."], "answers": ["Bakterioskopik, bakteriologik (LY, MGIT ), MBT uchun HAIN testi", "Ikkala oʻpka yalligʻlangan tuberkulyozi yemirilish davri (kazeoz pnevmoniya)", "Pnevmoniya, oʻpka raki, tuberkulyoma, oʻpka absessi", "Shifoxonaga shoshilinch yotqizish", "5 ta dori bilan kompleks antibakterial terapiya. O‘choqda SES xodimlari tomonidan epidemiyaga qarshi tadbirlarni oʻtkazish."]}, {"num": 25, "group": "yallig", "diag": "Chap o'pka yuqori bo'lagining yallig'langan tuberkulyozi parchalanish va tarqalish davri, BK-", "case": "Bemor 29 yosh, oilali - xotini, 2 farzandi bor. Shikoyatlari subfebril darajadagi isitma, tunda terlash, quruq yoʻtal, umumiy holsizlikka. Perkussiyada: chapda perkutor oʻpka tovushi boʻgʻiqlashgan. Auskultatsiyada: chap tomonda oʻmrov osti sohasida dagʻal nafas va nam mayda xirillashlar eshitiladi. Rentgenologik: chap oʻpkaning yuqori boʻlagida yirik nogomogen strukturali yorug‘lanish sohalari bor, noaniq va notekis konturli, o‘rtacha intensivlikdagi atrofida Oʻpka surati kuchayishi fonida o‘choqlar bo‘lgan soyalanish aniqlanadi. Ikki marta oddiy mikroskopiya usuli yordamida tekshirilganda balgʻamda MBT aniqlanmadi.", "qs": ["Tashxisni aniqlashtirish uchun qanday laboratoriya diagnostika usullaridan foydalanish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz qanday.", "Qaysi davolash toifasini va qanday dorilarni buyurish kerak?", "Aniqlangan bemor oʻchogʻi qaysi toifadagi oʻchoqlarga kiradi?", "Oʻchoqda qanday profilaktik choralar oʻtkazish zarur."], "answers": ["Gene Xpert, HAIN testi , MGIT", "Chap oʻpka yuqori boʻlagining yalligʻlangan tuberkulyozi parchalanish va tarqalish davri, BK-", "I toifa. Kompleks TBga qarshi terapiya H 0,4 R 0,15 Z 0,4 E 0,25", "I toifa", "Muloqotda boʻlganlarni tekshirish, profilaktik davolash va epidemiyaga qarshi choralarni amalga oshirish."]}, {"num": 26, "group": "yallig", "diag": "O'ng o'pka yuqori bo'lagining yallig'langan tuberkulyozi yemirilish va tarqalish davri BK-.", "case": "Bemor 30 yoshda. Ish joyidagi florografiya paytida oʻng oʻpkada patologiya aniqlangan. Bemorda hech qanday shikoyatlar yoʻq. Muloqotda ota-onalar va bola bor. Obʻektiv: ahvoli qoniqarli. O`pkada perkussiyada: tiniq o`pka tovushi, auskultatsiyada: xirillashlar yo`q. Umumiy qon va siydik tahlillari norma chegaralarida. Balgʻam va bronxlar yuvindisi tahlilida oddiy mikroskopiyada MBT aniqlanmadi. Rentgenologik: oʻng oʻpkada oʻmrov osti sohasida nogomogen strukturali yorugʻlanish joylari va atrofida oʻchoqlar boʻlgan fokussimon soya mavjud. Oʻpka surati kuchaygan, ildiz yalligʻlangan. Rentgendagi qanday oʻzgarishlar tuberkulyoz jarayoniga xosdir . MBT mavjudligini aniqlash uchun qanday qoʻshimcha diagnostika usullarini qoʻllash kerak. Asoslashtirilgan klinik tashxisni shakllantiring.", "qs": ["Tuberkulyozning ushbu shakli qanday davolanadi?", "Epidemiologik nuqtai nazardan birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Tuberkulyoz jarayoniga xos: oʻpkaning yuqori qismidagi lokalizatsiya, nogomogen xarakterli soya, atrofida parchalanish joylari va oʻchoqli soyalar mavjudligi.", "HAIN testi va MGIT yordamida balgʻamni MBT uchun tekshirish , bronkoskopiya bronxlar yuvindi suyuqligini tekshirish bilan.", "Oʻng oʻpka yuqori boʻlagining yalligʻlangan tuberkulyozi yemirilish va tarqalish davri BK-.", "Intensiv va qoʻllab-quvvatlovchi terapiya.", "SES xodimlari bilan birgalikda sanitariya-gigiyenik epidemiyaga qarshi tadbirlarni oʻtkazish"]}, {"num": 27, "group": "yallig", "diag": "Chap o'pkaning yallig'langan tuberkulyozi parchalanish va tarqalish davri, BK?", "case": "Bemor 45 yoshda. Shikoyatlari tana haroratining koʻtarilishi, umumiy holsizlik, kam balgʻamli yoʻtalga. Obʻektiv: tana harorati 37,5°C, koʻkrakning chap yarmi nafas olish aktida orqada qoladi. Perkussiyada: chap tomonda choʻqqi sohasida perkutor tovushining qisqarishi. Auskultatsiyada: nam, bir nechta mayda pufakchali xirillashlar eshitiladi. Boshqa organlarda oʻzgarishlar yoʻq. Rentgenogrammada: chap oʻpkaning yuqori qismi kortikal zonasida nogomogen tabiatli, oʻrtacha intensivlikdagi yorugʻlanish joylari va atrofida oʻchoqlar boʻlgan soyalanish mavjud. Ildiz kengaygan va yalligʻlangan.", "qs": ["Tashxisni aniqlashtirish uchun qanday tekshirish usullari oʻtkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Ushbu tuberkulyoz jarayonining rentgenologik turi qanday.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Ushbu bemo oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["UQT, sezgirlikni aniqlash bilan BK uchun balgʻam tahlili, MSKT", "Chap oʻpkaning yaligʻlangan tuberkulyozi parchalanish va tarqalish davri, BK?", "Bulutsimon infiltrat", "Nospesifik pnevmoniya, oʻpka shishi, zamburugʻli pnevmoniya", "Barcha kontaktlarni tekshirish, kontaktlarni profilaktik davolash."]}, {"num": 28, "group": "yallig", "diag": "Chap o'pkaning yallig'langan tuberkulyozi parchalanish va tarqalish davri, BK?", "case": "Bemor M. 32 yildan beri ota-onasi va farzandlari bilan koʻp bolali oilada yashaydi. Shikoyatlar holsizlik, ishtahaning yomonlashishi, quruq yoʻtal, kechqurun harorat 37,3-37,4°C gacha koʻtarilishi, yuqoridagi shikoyatlar bilan bemor mahalliy shifokorga murojaat qilgan. Kuzatuvda boʻlib, 1 oy davomida pnevmoniyadan davolangan, effekt boʻlmagan. Perkussiyada: Oʻpkada Oʻpka tovushi. Auskultatsiyada: chap oʻmrov osti sohasida dagʻal nafas, bir nechta xirillashlar. Gemogramma normada. Rentgenogrammada: chap oʻpka oʻmrov osti sohasida diametri 3 sm ga yaqin, oʻrtacha intensivlikdagi, noaniq shakldagi, konturlari notekis, tuzilishi nogomogen, ildiz bilan bogʻlangan soya aniqlanadi, ildiz yalligʻlangan.", "qs": ["Qanday qoʻshimcha tekshirish usullarini oʻtkazish kerak?", "Qanday rentgenologik belgilar faol TB jarayoniga xosdir?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Ushbu bemor oʻchogʻi qaysi toifaga kiradi?"], "answers": ["UQT, balgʻamni Bkga tekshirish va dorilarga sezuvchanlikni aniqlash, MSKT.", "Soya oʻrtacha intensivlikda, nogomogen tabiatli, bu kazeoz degeneratsiya joylari va yangi tarqalish oʻchoqlari mavjudligini koʻrsatadi.", "Chap oʻpkaning yaligʻlangan tuberkulyozi parchalanish va tarqalish davri, BK?", "Nospesifik zotiljam, oʻchoqli oʻpka tuberkulyozi, oʻpka shishi, zamburugʻli pnevmoniya.", "I toifa."]}, {"num": 29, "group": "yallig", "diag": "Chap o'pkaning yallig'langan tuberkulyozi parchalanish va tarqalish davri. Asorati: qon tuflash.", "case": "Bemor 4 oy oldin qattiq kasal boʻlib qoldi. Isitmaning 38,5°C gacha ko‘tarilishi, balg‘amli yo‘tal, qon tuflash, Koʻkrakqafasidagi og‘riq, holsizlik, terlashdan shikoyat qiladi. Anamnezidan - tuberkulyoz bilan kasallangan ona bilan muloqot. Rentgenologik: chapda birinchi oʻpka maydonida oʻpka toʻqimalarining infiltratsiyasi fonida notekis ichki konturli va noaniq tashqi konturli halqasimon soya mavjud. Atrofida bir nechta oʻchoqli soyalar mavjud.", "qs": ["Tashxisni tasdiqlash uchun qanday tekshirish usullari oʻtkazish kerak?", "Rentgenogrammada halqasimon soyaning ichki konturining notekisligining sababi nima?", "Asoslashtirilgan klinik tashxis.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Bemorni qaysi toifada davolash kerak?"], "answers": ["Umumiy qon va siydik tahlili. BK uchun balgʻam tahlili (bakterioskopik va bakteriologik), MSKT", "Boʻshliqning ichki qatlami konturining notekisligi shikastlanish oʻchogʻidan kazeoz massalarning erishi va chiqishi natijasida sodir boʻladi.", "Chap oʻpkaning yaligʻlangan tuberkulyozi parchalanish va tarqalish davri. Asorati: qon tuflash.", "Pnevmoniya, oʻpka absessi, kista", "I toifa. Kompleks TBga qarshi terapiya H 0,4 R 0,15 Z 0,4 E 0,25"]}, {"num": 30, "group": "tuber", "diag": "O'ng o'pkaning yuqori bo'lagi tuberkulyomasi zichlashish davri, BK abs", "case": "Bemor 24 yoshda. Umumiy ahvoli qoniqarli, shikoyatlar yo‘q, ichki organlarda patologiyalar yo‘q. Bronxlar yuvindisida BK aniqlanmaydi. Profilaktik fluorografiya oʻtkazilganda aniqlandi: oʻng tomonda oʻmrov osti sohada aniq konturli, diametri 3,5 sm, zich qoʻshimchalar bilan yumaloq fokusli soya bor. Oʻng tomonlama ildiz fibroz oʻzgargan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha diagnostik usullar oʻtkazish kerak?", "Rentgenogrammada jarayonning faollik koʻrsatkichlarini aniqlang.", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Bemorni davolash usulini aniqlang."], "answers": ["UQT, UST, balgʻamni BK va sezuvchanlik uchun toʻliq tekshirish, koʻkrak qafasi rentgenogrammasi", "Rentgenogrammada faollik koʻrsatkichlari yoʻq (aniq konturlar, zich qoʻshimchalar, tarqalish yoʻq)", "Oʻng oʻpkaning yuqori boʻlagi tuberkulyomasi zichlashish davri, BK abs", "O‘choqli pnevmoniya, rak, absess, exinokokk", "Kasalxona sharoitida davolanish va jarrohlik davolash zarurligini aniqlash"]}, {"num": 31, "group": "tuber", "diag": "O'ng o'pkaning yuqori bo'lagi tuberkulyomasi, yemirilish davri. BK?", "case": "Bemor, 30 yosh. Maktab yoshidagi bolalari bilan oilada yashaydi. Ilgari u faol tuberkulyoz kasalligi bilan TFD roʻyxatida boʻlgan, ammo tuzalib ketgach, ro‘yxatdan chiqarilgan. Bemor TFDga quyidagi shikoyatlar bilan keldi: quruq yoʻtal, kuchayib borayotgan holsizlik, ishtahani yoʻqotish, vazn yoʻqotish. Obʻektiv: oʻngda, yuqori qismida koʻkrak qafasi deformatsiyalangan va nafas olishda orqada. Shu sohada perkussiyada perkutor tovushning bo‘g‘iqlashganligi va auskultatsiyada vezikulyar nafasning susaygani kuzatiladi. Rentgenologik: oʻngda oʻpka hajmi kichraygan, fibroz mavjud. 2-segmentda diametri 3 sm gacha boʻlgan drenajlovchi bronx tomonidan yarim oy shaklidagi yorug‘lanishi bor yumaloq soya aniqlanadi.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari oʻtkazish kerak?", "Rentgen tasvirida parchalanish koʻrsatkichi nima?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Bemorning yashash joyidagi epidemiologik munosabatlarda birlamchi tibbiy yordam shifokorining taktikasini koʻrsating."], "answers": ["UQT, balgʻamni MBTga tekshirish (bakterioskopik va bakteriologik), dorilarga sezuvchanlikni aniqlash, bronxoskopiya, EKG", "Fokussimon soyada yorugʻlanish joylari", "Oʻng oʻpkaning yuqori boʻlagi tuberkulyomasi, yemirilish davri. BK?", "Yaligʻlangan oʻpka tuberkulyozi, oʻpka absessi, oʻpka raki, oʻpka exinokokki.", "Barcha kontaktlarni tekshirish, kontaktlarni profilaktik davolash."]}, {"num": 32, "group": "tuber", "diag": "O'ng o'pkaning yuqori bo'lagi tuberkulyomasi, qotish davri BK abs.", "case": "Bemor 34 yoshda. U oilasi bilan noqulay sharoitda yashaydi, ish joyidagi florografiya paytida oʻng oʻpkada patologik soya aniqlangan. Shikoyat yoʻq. Obʻektiv: umumiy ahvoli qoniqarli, ichki organlarda patologiya yoʻq. Bronxlarni yuvish suvlarida BK topilmadi. Rentgenogrammada: oʻng oʻpka oʻmrov osti sohada konturlari aniq, nogomogen yuqori intensivlikdagi, diametri 3 sm boʻlgan yumaloq fokusli soya aniqlanadi. Ildiz sohasida petrifikatsiya aniqlanadi, ildiz zichlashgan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshiriv usullari oʻtkazish kerak?", "Rentgenda tuberkulyoz kasalligi jarayonining faolligi yoʻqligi koʻrsatkichi nima?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Epidemiyaga qarshi qanday choralar koʻrish kerak?", "Davolashning eng samarali usuli?"], "answers": ["Diaskin testi, sinovli davolash, bronkoskopiya.", "Aniq konturli soya, yangi yalligʻlanish sohalari va oʻchoqlarning yoʻqligi.", "Oʻng oʻpkaning yuqori boʻlagi tuberkulyomasi, qotish davri BK abs .", "SES bilan birgalikda kontaktlarni tekshirish, monitoring qilish va epidemiyaga qarshi tadbirlarni oʻtkazish", "Tuberkulomaning statsionar va progressiv shakllari uchun - jarrohlik davolash"]}, {"num": 33, "group": "tuber", "diag": "O'ng o'pkaning yuqori bo'lagi tuberkulyomasi parchalanish va tarqalish davri. BK-", "case": "Bemor 37 yoshda, haydovchi. Ish joyida florografiya oʻtkazilganda oʻng oʻpka, oʻmrov osti sohasida aniq konturli diametri 2,5 sm boʻlgan drenajlovchi bronx tomonidan yorugʻlanish sohali yumaloq soya aniqlandi. Atrofida bir oz yalligʻlanish va oʻchoqlar bilan. U hech qanday shikoyat qilmaydi. Yuqori guruhning periferik limfa tugunlari kattalashgan. Obʻektiv: ahvoli qoniqarli. Perkussiyada: oʻpkada aniq oʻpka tovushi. Auskultatsiyada: oʻng tomonda kurak suyagining yuqori burchagi sohasida, quruq va nam mayda pufakchali xirillashlar eshitiladi. Gemogramma: Leyk-10000, limfa-12%, ECHT-40 mm/soat. Bir nechta tekshiruvdan soʻng balgʻamda MBT aniqlanmadi. Rentgen tasviriga izoh bering.", "qs": ["Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Qanday qoʻshimcha tekshirivlar oʻtkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz?", "Ushbu bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Aniq konturli fokusli soya, oʻpka toʻqimasi parchalanishi belgisi boʻlgan yorugʻlanish joylari mavjud, atrofida yalligʻlanish va oʻchoqli soyalar bor.", "Bronxopnevmoniya, periferik rak, oʻpka exinokokki, retension kista", "Balgʻamni MBTga tekshirish (bakteriskopik, bakteriologik), materialni BK uchun tekshirish bilan bronkoskopiya, MSKT.", "Oʻng oʻpkaning yuqori boʻlagi tuberkulyomasi parchalanish va tarqalish davri. BK-", "Ftiziatr maslahati uchun TFDga yuborish."]}, {"num": 34, "group": "kavernoz", "diag": "Chap o'pka yuqori bo'lagining kavernöz tuberkulyozi yallig'lanish va tarqalish davri, BK?", "case": "Fluorografik bemorda chap oʻpkaning birinchi oʻpka maydoni kortikal zonasida aniq ichki va notekis tashqi konturli dumaloq halqasimon soya aniqlandi, atrofida oʻchoqli soyalar bor. Ildiz yalligʻlangan. Koʻrik paytida bemorda hech qanday shikoyat yoʻq. Katta oilada yashaydi. Obʻektiv: ahvoli qoniqarli, oʻpkada perkussiya va auskultatsiyada patologiya aniqlanmadi. Bemorni tekshirishda sizning taktikangiz. Sizning asoslashtirilgan klinik tashxisingiz. Tashxisni tasdiqlovchi florogrammadagi xarakterli oʻzgarishlarni koʻrsating. Davolash toifasini aniqlang. Bemor oʻchogʻida profilaktika choralari.", "qs": [], "answers": ["Umumiy qon va siydik tahlili, balgʻamni MBTga tekshirish, Umumiy rentgenogramma, MSKT.", "Chap oʻpka yuqori boʻlagining kavernöz tuberkulyozi yalligʻlanish va tarqalish davri, BK?", "Dumaloq, shakllangan shakldagi halqasimon soyaning mavjudligi, atrofida ekssudativ reaktsiya mavjudligi.", "I toifa. Kompleks TBga qarshi terapiya H 0,4 R 0,15 Z 0,4 E 0,25", "Muloqotda boʻlgan shaxslarni tekshirish va SES bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 35, "group": "kavernoz", "diag": "O'ng o'pka yuqori bo'lagining kavernöz tuberkulyozi yallig'lanish va tarqalish davri, BK?", "case": "Profilaktik tekshiruv vaqtida bemorning rentgenogrammasida oʻng oʻpkaning yuqori boʻlagida parchalanish bosqichidagi tuberkulyoma aniqlandi. Bemor 2 oy davomida statsionar sharoitda ABP oldi, keyin ambulatoriya sharoitida davolanishni notoʻgʻri davom ettirdi. 3 oydan soʻng bemorning ahvoli yomonlashdi (isitma, ishtahaning pasayishi), rentgenogrammada oʻng oʻpkaning yuqori boʻlagida yupqa devorli, halqasimon atrofida oʻrtacha intensivlikdagi oʻchoqlar boʻlgan soya aniqlandi.", "qs": ["Bemorda notoʻgʻri davolash tufayli oʻpkada qanday patologik oʻzgarishlar yuz berdi?", "Sizning shakllangan yakuniy klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Qaysi davolash usuli eng samarali?", "Oʻpka tuberkulyozi bilan kasallangan bemorlarni ambulator davolashni oʻtkazishda UDMning vazifalari?"], "answers": ["Proteolitik fermentlar taʻsirida patoanatomik kazeoz massalar erib, drenajlovchi bronx orqali chiqariladi va ingichka devorli boʻlgan boʻshliq hosil boʻladi.", "Oʻng oʻpka yuqori boʻlagining kavernöz tuberkulyozi yalligʻlanish va tarqalish davri, BK?", "Oʻpka raki, exinokokk, kista, oʻpka absessi.", "Kompleks 5 ta dori bilan TBga qarshi terapiya va jarrohlik usulida davolash.", "Davolashning quvvatlovchi bosqichida bemorlarni nazorat ostida davolash kerak"]}, {"num": 36, "group": "kavernoz", "diag": "O'ng o'pka yuqori bo'lagining kavernoz tuberkulyozi yallig'lanish va tarqalish davri", "case": "Bemor 4 oydan beri tana haroratining 38°C gacha ko‘tarilishi, yo‘tal, holsizlik, vazn yo‘qotish, ishtahaning yo‘qolishidan shikoyat qiladi. Oʻng oʻpkada, perkussiyada: oʻpka tovushining qisqarishi. Bu yerda auskultatsiyada amforik nafas olish fonida nam mayda pufakchali xirillashlar eshitiladi. Rentgenologik: oʻng tomonda yuqori qismida devorlari qalinligi 2-3 mm aniq ichki va notekis tashqi konturli halqasimon soya aniqlandi, atrofida mayda oʻchoqli soyalar mavjud.", "qs": ["Qanday qoʻshimcha tekshirish usullarini oʻtkazish kerak?", "Amforik nafas olishning kelib chiqishini tushuntiring.", "Sizning asoslashtirilgan klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["UQT, balgʻamni MBTga tekshirish, HAIN testi, MGIT, MSKT.", "Amforik nafas kichik bronx bilan bogʻliq boʻlgan oʻpkada boʻshliq paydo boʻlishi tufayli yuzaga keladi.", "Oʻng oʻpka yuqori boʻlagining kavernoz tuberkulyozi yalligʻlanish va tarqalish davri", "Oʻpka absessi, rak va oʻpkaning exinokokklari.", "Muloqotda boʻlgan shaxslarni tekshirish va SES bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 37, "group": "kavernoz", "diag": "O'ng o'pka yuqori bo'lagining kavernoz tuberkulyozi tarqalish davri BK +.", "case": "Bemor 39 yoshda. Noqulay sharoitlarda yolgʻiz yashaydi. Anamnezidan surunkali oʻpka kasalliklaridan aziyat chekadi. Hozirgi vaqtda shikoyatlari tana haroratining 37,5°C gacha koʻtarilishi, holsizlik, nafas qisilishi va balgʻamlin yoʻtalni oʻz ichiga oladi. Obʻektiv: bemorning rangi oqargan, terisi quruq, ozgʻin. Oʻngda oʻpkada perkutor tovush qisqargan, tarqoq quruq xirillashlar va bir nechta nam xirillashlar eshitiladi. Rentgenogrammada: o‘ng oʻpkaning yuqori bo‘lagida kuchaygan Oʻpka surati fonida diametri 3 sm gacha bo‘lgan yupqa devorli halqasimon soya, atrofida polimorf oʻchoqli soyalar bor. Oʻpka ildizlari yalligʻlangan. Balgʻamda BK 3+.", "qs": ["Davolash taktikasini aniqlash uchun qanday tekshirishlar kerak?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Ushbu kasallikning boʻlishi mumkin boʻlgan asoratlari qanday?", "Ushbu epidemiologik vaziyatda birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Balgʻamni MBT va dorilarga sezuvchanlikka tekshirish ( HAIN test , MGIT )", "Oʻng oʻpka yuqori boʻlagining kavernoz tuberkulyozi tarqalish davri BK +.", "Oʻpka raki, absess, destruktiv pnevmoniya, oʻpka kistasi", "Spontan pnevmotoraks, plevrit, ichki organlarning amiloidozi, OʻYY, qon tuflash, oʻpkadan qon ketishi.", "SES bilan birgalikda sanitariya-gigiyenik epidemiyaga qarshi tadbirlarni oʻtkazish"]}, {"num": 38, "group": "kavernoz", "diag": "O'ng o'pka yuqori bo'lagining kavernoz tuberkulyozi yallig'lanish va tarqalish davri, BK?", "case": "Bemor 32 yoshda. U TFDda 4 yildan beri roʻyxatda turadi. Tartibsiz davolangan va qon tuflash paydo boʻlgan. Bemorni rentgenologik tekshirishda o‘ng Oʻpkaning yuqori bo‘lagida yengil fibroz fonida ichki konturi tekis va tashqi konturlari noaniq bo‘lgan halqasimon soya aniqlandi. Atrofda yumshoq oʻchoqli soyalar mavjud. Ildiz kengaygan va zichlashgan.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari oʻtkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Ushbu jarayonning sabablarini koʻrsating?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Umumiy qon va siydik tahlili, balgʻamni BK uchun va ABPlarga sezuvchanlikka tekshirish, MSKT.", "Oʻng oʻpka yuqori boʻlagining kavernoz tuberkulyozi yalligʻlanish va tarqalish davri, BK?", "Rejimni buzish, tartibsiz davolanish, TBga qarshi dorilarga Mycobacterium tuberculosisda chidamlilik rivojlanishi.", "Oʻpkaning absessi, raki va exinokokklari, surunkali pnevmoniya", "Muloqotda boʻlgan shaxslarni tekshirish va SES bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 39, "group": "fibroz", "diag": "O'ng o'pka yuqori bo'lagining fibroz-kavernali tuberkulyozi yallig'lanish va tarqalish davri. Yondosh: qandli diabet.", "case": "Bemor 50 yoshda. U 20 yildan beri qandli diabetdan aziyat chekadi. Soʻnggi 3 oy davomida balgʻamli yoʻtal va qon tuflash bezovta qilmoqda. Qon tuflash boʻlishi shifokorga murojaat qilishga sabab boʻlgan. Auskultatsiyada: oʻng oʻpkada amforik nafas, oʻrtacha pufakchali va atrofida mayda pufakchali nam xirillashlar eshitiladi. Rentgenologik: oʻng oʻpka yuqori qismida oʻpka toʻqimalarining fibrozi fonida, qalin devorli halqasimon soya aniqlanadi, atrofida polimorf oʻchoqli soyalar mavjud. Oʻng oʻpkaning ildizi yalligʻlangan. Qoʻshimcha tekshiruvlar rejasini tuzing. Qanday yangi tekshirish usullari MBTni va ABPlarga sezgirlikni aniqlashda foydalaniladi.", "qs": ["Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Ushbu kasallikda qanday asoratlar kuzatilishi mumkin."], "answers": ["Umumiy qon va siydik tahlili, Balgʻamni MBT va dorilarga sezuvchanlikka tekshirish ( HAIN test , MGIT ). MSKT.", "HAIN, MGIT.", "Oʻng oʻpka yuqori boʻlagining fibroz-kavernali tuberkulyozi yalligʻlanish va tarqalish davri. Yondosh: qandli diabet.", "Oʻpka absessi, oʻpka raki, exinokokk va oʻpka kistalari .", "Qon tuflash, oʻpkadan qon ketish, OʻYY , ichki organlarning amiloidozi, pnevmoskleroz, plevrit, empiema."]}, {"num": 40, "group": "fibroz", "diag": "O'ng o'pka yuqori bo'lagining fibroz-kavernali tuberkulyozi yallig'lanish va tarqalish davri.", "case": "Bemor 40 yoshda. 5 yildan beri tuberkulyoz bilan xasta. Oilasi bilan gavjum sharoitda yashaydi, maktab yoshidagi bolalari bor. Klinikaga balgʻamli yoʻtal, tana haroratining 38,5°C gacha koʻtarilishi, holsizlik, koʻkrak qafasidagi ogʻriq, qon ketishi, vazn yoʻqotish shikoyatlari bilan yotqizilgan. Oʻng oʻpkada auskultatsiyada: har xil oʻlchamdagi nam xirillashlar. Balgʻamda MBT 1+. Rentgenda - oʻng oʻpkaning hajmi kichraygan, koʻks oraligʻi a’zolari oʻngga siljigan. Oʻng tomonda, yuqori boʻlimlarda, oʻpka toʻqimalarida fibrotik oʻzgarishlar fonida diametri 4 smli, qalin devorga ega boʻlgan halqasimon soya aniqlanadi, atrofida yalligʻlanish va turli intensivlikdagi oʻchoqli soyalar mavjud. Oʻng oʻpkaning ildizi kengaygan va zichlashgan. Rentgen tasviri asosida jarayonning faolligi tavsifini bering .", "qs": ["Tashxisni aniqlashtirish uchun qanday tekshiruvlarni oʻtkazish kerak?", "Klinik tashxisingiz qanday ?", "Birlamchi tibbiy yordam shifokorining taktikasi.", "Bemor oʻchogʻida qanday profilaktik choralar oʻtkazish kerak."], "answers": ["Rentgen tekshiruvida qalin devorli boʻshliq, yalligʻlanish, oʻpka toʻqimalarining fibrozi, turli intensivlikdagi oʻchoqlar va koʻks oraligʻi a’zolarining zararlangan tomonga siljishi mavjudligi.", "UQT, MBTni ABPlarga sezgirligini aniqlash uchun balgʻam tahlili, MSKT.", "Oʻng oʻpka yuqori boʻlagining fibroz-kavernali tuberkulyozi yalligʻlanish va tarqalish davri.", "Shoshilinch ravishda statsionar davolanishga yuborish", "Barcha kontaktlarni tekshirish, kontaktlarni profilaktik davolash."]}, {"num": 41, "group": "fibroz", "diag": "O'ng o'pka yuqori bo'lagining fibroz-kavernali tuberkulyozi yallig'lanish va tarqalish davri. BK +", "case": "Bemor 50 yoshda. Shikoyatlari: balgʻamli yo‘tal, qon tuflash, nafas siqishi, subfebril isitma, holsizlik, tunda terlashga. Bemor 10 yildan beri  TFD nazoratida turadi. Obʻektiv: ozgʻin, koʻkrak qafasi deformatsiyalangan. Rentgenogrammada: o‘ng Oʻpkaning yuqori bo‘lagida qalin, intensiv devorli, notoʻgʻri shaklli halqasimon soya, Oʻpka to‘qimalarining fibrozi, polimorf o‘choqlar bor, ko‘ks oralig‘i a’zolari o‘ngga siljigan bor. Balgʻam tahlilida BK 3+ .", "qs": ["Oʻpka tuberkulyozining qaysi klinik shakli haqida oʻylashingiz mumkin?", "Sizning asoslashtirilgan klinik tashxisingiz", "Fibroz-kovakli va sirrotik tuberkulyoz oʻrtasidagi farqni koʻrsating.", "Davolanish toifasini aniqlang?", "Bemor oʻchogʻida qanday profilaktik choralar oʻtkazish kerak."], "answers": ["Fibroz-kavernali tuberkulyoz haqida oʻylash mumkin.", "Oʻng oʻpka yuqori boʻlagining fibroz-kavernali tuberkulyozi yalligʻlanish va tarqalish davri. BK +", "Balgʻamda  BK 3+ va intoksikatsiya belgilarining mavjudligi.", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Shoshilinch ravishda TB shifoxonasiga yotqizish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni oʻtkazish"]}, {"num": 42, "group": "fibroz", "diag": "O'ng o'pka yuqori bo'lagining fibroz-kavernali tuberkulyozi yallig'lanish va tarqalish davri.", "case": "Bemor 43 yoshda. Balgʻamli yoʻtal, tana haroratining 38°C gacha koʻtarilishi, holsizlik, koʻkrak qafasidagi ogʻriq, qon tuflash, vazn yoʻqotishdan shikoyat qiladi. Obʻektiv: koʻkrakning oʻng tomoni yassilashgan va nafas olish aktida orqada qoladi. Auskultatsiyada: amforik nafas, nam mayda pufakchali xirillashlar eshitiladi. Rentgenologik: oʻng oʻpkaning hajmi kichraygan, koʻks oraligʻi a’zolari oʻngga siljigan. Oʻng oʻpka yuqori boʻlimlarida, fibroz oʻzgargan oʻpka toʻqimalari fonida, qalin devorli yuqori intensivlikdagi halqasimon soya aniqlanadi, atrofida yalligʻlanish fonida polimorf oʻchoqli soyalar mavjud. Oʻng oʻpkaning ildizi zichlashgan.", "qs": ["Tashxisni aniqlashtirish uchun qanday tekshiruvlarni oʻtkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Taqqoslama tashxis oʻtkazish.", "Davolash toifasi va davolash rejimini aniqlang.", "Bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Umumiy qon va siydik tahlili, balgʻamni MBT va dorilarga sezgirlikka tekshirish. MSKT", "Oʻng oʻpka yuqori boʻlagining fibroz-kavernali tuberkulyozi yalligʻlanish va tarqalish davri.", "Oʻpkaning absessi, oʻpka raki va exinokokklari, surunkali pnevmoniya", "Davolashning I toifasi H 0,4 R 0,15 Z 0,4 E 0,25", "Muloqotda boʻlgan shaxslarni tekshirish va SES xodimlari bilan birgalikda epidemiyaga qarshi tadbirlarni amalga oshirish"]}, {"num": 43, "group": "fibroz", "diag": "O'ng o'pka yuqori bo'lagining fibroz-kavernali tuberkulyozi yallig'lanish va tarqalish davri. Asorati: o'pkadan qon ketishi.", "case": "Bemor oʻpkadan qon ketishi bilan shifoxonaga yotqizilgan. Shikoyatlari umumiy holsizlikka. Qoʻltiq osti limfa tugunlari kattalashgan. Anamnezidan bemor 5 yil davomida fibroz-kavernali tuberkulyoz tashxisi bilan TFD roʻyxatida turadi. Gemogrammada: leykotsitlar - 10 000, limfotsitlar - 10%, ECHT - 34 mm/soat. Koʻkrak qafasi rentgenogrammasida: oʻng oʻpka hajmi kichraygan, fibroz fonida halqasimon soyalar va atrofida oʻchoqli soyalar aniqlanadi.", "qs": ["Qanday qoʻshimcha tekshirish usullarini oʻtkazish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz", "Qanday kasalliklar bilan farqlash kerak?", "Davolash toifasini aniqlang."], "answers": ["Balgʻamni MBTga tekshirish (bakteriskopik, bakteriologik), bronkoskopiya, MSKT", "Oʻng oʻpka yuqori boʻlagining fibroz-kavernali tuberkulyozi yalligʻlanish va tarqalish davri. Asorati: oʻpkadan qon ketishi.", "Surunkali nospesifik pnevmoniya, parchalanish bosqichidagi oʻpka raki, sarkoidoz", "I toifa H 0,4 R 0,15 Z 0,4 E 0,25"]}, {"num": 44, "group": "fibroz", "diag": "Spontan pnevmotoraks bilan asoratlangan o'ng o'pkaning fibroz-kavernali tuberkulyozi", "case": "Bemor 42 yoshda. 3 yildan buyon TFDda: Fibroz-kavernali oʻpka tuberkulyozi soʻrilish va zichlashish bosqichi tashxisi bilan roʻyxatda turadi. Tartibsiz davolangan. Jismoniy faollik paytida toʻsatdan koʻkrak qafasida pichoq sanchigʻidek ogʻriq va kuchli hansirash paydo boʻlgan. Asta-sekin nafas olish qiyinlashgan. Obʻektiv: terisi oqargan, sovuq ter bilan qoplangan. Koʻkrak qafasining oʻng tomonida qovurgʻalararo boʻshliqlar kengaygan. Perkussiyada: qutichasimon tovush. Auskultatsiyada: zararlangan tomonda nafas eshitilmaydi. Rentgenologik: oʻngda qovurgʻalararo boʻshliqlar kengaygan, oʻpka hajmi kichraygan, pastki qismida aniq yuqori konturli keng yorugʻlanish mavjud.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish usullari oʻtkazish kerak?", "Txmin qilinayotgan tashxis uchun tekshirish usullaridan qanday maʻlumotlar xosdir.", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Davolashning asosiy usulini belgilang."], "answers": ["UQT, UST, balgʻamni MBTga  bakterioskopik va bakteriologik tekshirish, dorilarga sezgirlikni tekshirish.", "3 yil davomida FKT mavjudligi, \"xanjarsimon\" ogʻriq va xarakterli rentgen tasviri", "Spontan pnevmotoraks bilan asoratlangan oʻng oʻpkaning fibroz-kavernali tuberkulyozi", "Krupoz pnevmoniya, miyokard infarkti", "Havoni evakuatsiya qilish."]}, {"num": 45, "group": "sirrotik", "diag": "O'ng o'pkaning sirrotik tuberkulyozi", "case": "Bemor 50 yoshda. TFDda 5 yildan beri roʻyxatda turadi. Shikoyatlari isitma, balgʻamli yoʻtal, nafas qisilishiga. Koʻkrak qafasining yuqori oʻng tomonida qovurgʻalar orasi toraygan, koʻkrak qafasi deformatsiyalangan. Balgʻam bir necha marta Sil-Nilsen usulida tekshirilganda MBT aniqlanmadi. Rentgenologik: oʻng oʻpka hajmi kichraygan, nogomogen strukturali soyalanish fonida yorugʻlanish joylari bor, polimorf oʻchoqlar, oʻpka toʻqimalarining fibrozi aniqlanadi. Ildiz zichlashib, yuqoriga tortilgan. Mediastinal organlar oʻngga siljigan.", "qs": ["Tashxisni aniqlashtirish uchun qanday innovatsion tekshirish usulidan foydalanish kerak?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Davolash toifasini aniqlang.", "Ushbu oʻchoqda qanday profilaktik choralar oʻtkazish kerak."], "answers": ["HAIN testi, bakteriologik MGIT", "Oʻng oʻpkaning sirrotik tuberkulyozi", "Oʻpka sirrozi, fibroz kavernoz tuberkulyoz, yalligʻlangan tuberkulyoz, krupoz pnevmoniya", "II toifa. Kompleks 4 ta dori bilan antibakterial terapiya", "Barcha muloqotdagilarni tekshirish, ularni profilaktik davolash."]}, {"num": 46, "group": "sirrotik", "diag": "O'ng o'pkaning sirrotik tuberkulyozi", "case": "Bemor 40 yoshda. U TFDda 5 yil davomida roʻyxatda turgan. Shikoyatlari quruq yoʻtal, jismoniy harakat paytidagi nafas siqilishi, baʻzida qon tuflash, koʻkrak qafasidagi  ogʻriqlarga. Obʻektiv: koʻkrak qafasi deformatsiyalangan. Oʻng tomonda koʻkrak qafasining depressiyasi, qovurgʻalararo boʻshliqlarning torayishi, yelka boʻgʻimi mushaklarining atrofiyasi kuzatiladi. Balgʻamda Sil-Nilsen usulida MBT aniqlanmadi. Rentgenologik: oʻng oʻpka hajmi kichraygan, nogomogen xarakter oʻrtacha intensivlikdagi keng soyalanish aniqlanadi, fibroz fonida yuqori intensiv oʻchoqlar aniqlanadi. Ildiz \"majnuntol\" shaklida tortilgan. Koʻks oraligʻi a’zolari oʻngga siljigan.", "qs": ["MBTni aniqlash uchun qanday innovatsion usullardan foydalanish kerak?", "Bemorning shikoyatlari tuberkulyoz kasalligi jarayonining faolligi koʻrsatkichimi?", "Sizning asoslashtirilgan klinik tashxisingiz.", "Qanday kasalliklar bilan taqqoslama tashxis oʻtkazish kerak?", "Birlamchi tibbiy yordam shifokorining taktikasini tanlang."], "answers": ["Gen-ekspert , Baktek-960.", "Yoʻq", "Oʻng oʻpkaning sirrotik tuberkulyozi", "Pnevmoniyadan keyingi skleroz, atelektaz, TBdan keyingi pnevmoskleroz, FKT.", "Kuzatuv va simptomatik davolash"]}, {"num": 47, "group": "sirrotik", "diag": "Chap o'pkaning sirrotik tuberkulyozi yallig'lanish bosqichida. BK -", "case": "Bemor 34 yoshda. Oilasi bilan yashaydi, bolalar katta yoshda. 4 yildan beri tuberkulyozdan aziyat chekadi, muntazam davolanmagan. Obʻektiv: koʻkrak qafasining chap tomoni tekislangan va nafas olish aktida orqada. Chap oʻpkada perkussiyada: oʻpka tovushi qisqargan, auskultatsiyada: vezikulyar nafas susaygan, har xil oʻlchamdagi nam xirillashlar eshitiladi. Rentgenologik: chap oʻpkaning hajmi kichraygan, koʻks oraligʻi a’zolari chapga siljigan. Chap oʻpkaning yuqori qismida noaniq konturli, zichlashish va yorugʻlanish joylari boʻlgan nogomogen, oʻrtacha intensivlikdagi soyalanish mavjud. Oʻpkaning pastki qismlarida polimorf oʻchoqli soyalar mavjud. Chap oʻpkaning ildizi oʻzgargan, \"Majnuntol\" simtomi musbat.", "qs": ["Tashxisni aniqlashtirish uchun qanday tekshirish usullari oʻtkazish kerak?", "Jarayonning faolligini qanday maʻlumotlar aniqlaydi?", "Sizning asoslashtirilgan klinik tashxisingiz.", "\"Majnuntol\" simtomini qanday tushunasiz?", "Bemor oʻchogʻida birlamchi tibbiy yordam shifokorining taktikasi."], "answers": ["Umumiy qon va siydik tahlili, BK va dorilarga sezuvchanlikni aniqlash uchun balgʻam tahlili, MSKT.", "Oʻpka toʻqimalarining zichlashish fonida har xil turdagi xirillashlarning mavjudligi, yangi oʻchoqlar va parchalanish joylarining mavjudligi.", "Chap oʻpkaning sirrotik tuberkulyozi yalligʻlanish bosqichida. BK -", "2-qovurgʻadan yuqoriga qarab ildizning zichlashishi va tortilishi.", "SES xodimalari bilan birgalikda sanitariya-gigiyenik epidemiyaga qarshi tadbirlarni oʻtkazish."]}, {"num": 48, "group": "alohida", "diag": "O'ng tomonlama ekssudativ plevrit tuberkulyoz etiologiyali.", "case": "Bemor 28 yoshda. Shikoyatlari haroratning 38-39ºС gacha koʻtarilishi, oʻng pastki koʻkrak qafasidagi ogʻriq, quruq yoʻtal, umumiy holsizlikka. Perkussiyada: oʻngda pastki qismlarida oʻpka tovushining boʻgʻiqlashishi. Auskultatsiyada: oʻsha sohada nafas olish eshitilmaydi. Yurak tonlari boʻgʻiq va ritmik. Rentgenologik: oʻng tomonda diafragma gumbazidan to 4-qovurgʻagacha yuqori intensivlikdagi, aniq, yuqori chegarasi tekis qiya boʻlgan gomogen soya aniqlanadi.", "qs": ["Tashxis qoʻyish uchun qanday qoʻshimcha tekshirish oʻtkazish kerak?", "Qoʻshimcha tekshirish usullaridan qanday maʻlumotlar klinik tashxisni tasdiqlaydi?", "Sizning asoslashtirilgan klinik tashxisingiz qanday?", "Qanday kasalliklarbilan taqqoslama tashxis oʻtkazish kerak?", "Ushbu patologiya uchun qaysi davolash usuli asosiy hisoblanadi?"], "answers": ["Plevra suyuqligini MBTga tekshirish, Diaskin testi", "Suyuqlikning mavjudligi va MBTni aniqlash", "Oʻng tomonlama ekssudativ plevrit tuberkulyoz etiologiyali.", "Pnevmoniya, spontan pnevmotoraks, oʻpka atelektazi, oʻpka infarkti, diafragma osti absessi", "Plevra boʻshligʻidagi suyuqlikni evakuatsiya qilish, tuberkulyozga qarshi ABPlar bilan davolash"]}, {"num": 49, "group": "alohida", "diag": "UQT jadvali: normada va faol tuberkulyozda", "case": "Normada va faol tuberkulyozda umumiy qon tahlilida (UQT) xarakterli o'zgarishlar.", "qs": ["Jadvalni yodlang: Leykotsitlar, Neytrofillar, Limfotsitlar, Eozinofillar, EChT"], "answers": ["Leykotsitlar: Norma 4,0-9,0×10⁹/l — Faol TB 9-15×10⁹/l", "Neytrofillar: Norma T/Y 1-6%, S/Y 47-72% — Faol TB T/Y 9-15%, S/Y 41-78%", "Limfotsitlar: Norma 19-37% — Faol TB 10-17%", "Eozinofillar: Norma 0-5% — Faol TB 0-1%", "EChT: Norma 10 mm/soatgacha — Faol TB 30 mm/soat"]}, {"num": 50, "group": "ochoqli", "diag": "O'ng o'pka yuqori bo'lagining o'choqli tuberkulyozi so'rilish va qotish bosqichida, BK-.", "case": "Bemor 30 yoshda. Birinchi marta aniqlangan. 2 oy davomida kasalxonada quyidagi tashxis bilan davolandi: Oʻng oʻpka yuqori boʻlagining oʻchoqli tuberkulyozi yemirilish bosqichida, BK + ( Rif - S ). I toifadagi intensiv bosqichda davolangan. Bemor 2 oydan soʻng umumiy ahvoli yaxshilanib, quyidagi tashxis bilan chiqarildi: Oʻng oʻpka yuqori boʻlagining oʻchoqli tuberkulyozi soʻrilish va qotish bosqichida, BK-.", "qs": ["Ambulator davolash qaysi bosqichga tegishli?", "Davolashning quvvatlovchi bosqichida birlamchi tibbiy yordam shifokorining vazifasi.", "Davolash rejimi, dozalari, quvvatlovchi bosqichida dori-darmonlarni qabul qilishning muntazamligi.", "Bemor oʻchogʻida birlamchi tibbiy yordam shifokorining vazifasi."], "answers": ["Quvvatlovchi bosqich.", "Har oylik UQT, UST, qon biokimyoviy tahlili monitoringi va balgʻam tahlili, har 2 oyda bir marta rentgen tekshiruvi", "3 tabletka H 0,4 R  0,15 kuniga har kuni (5-6 oy)", "SES xodimlari bilan birgalikda muloqotdagilarni tekshirish va monitoring qilish va epidemiyaga qarshi tadbirlarni oʻtkazish"]}];
+const GNAME={}; GROUPS.forEach(g=>GNAME[g.id]=g.name);
+let learned=JSON.parse(localStorage.getItem('ftiz_learned')||'[]');
+let hard=JSON.parse(localStorage.getItem('ftiz_hard')||'[]');
+function save(){localStorage.setItem('ftiz_learned',JSON.stringify(learned));localStorage.setItem('ftiz_hard',JSON.stringify(hard));updateProgress();}
+function updateProgress(){
+  const n=learned.length, p=Math.round(n/50*100);
+  document.getElementById('progressPill').textContent=`Yodlangan: ${n} / 50`;
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('bar').style.width=p+'%';
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderGroups(){
+  const el=document.getElementById('groups');
+  el.innerHTML=GROUPS.map(g=>`<div class="gcard" onclick="filterGroup('${g.id}')">
+    <div style="display:flex;justify-content:space-between;gap:8px"><h4>${g.name}</h4><span class="nums">${g.nums}</span></div>
+    <div class="mn">${g.mn}</div><div class="keys">${g.keys}</div></div>`).join('');
+  const sel=document.getElementById('gf');
+  GROUPS.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.name;sel.appendChild(o);});
+}
+function cardHTML(d){
+  const isL=learned.includes(d.num), isH=hard.includes(d.num);
+  return `<div class="card" data-num="${d.num}" data-group="${d.group}" data-search="${esc((d.num+' '+d.diag+' '+d.case+' '+d.answers.join(' ')).toLowerCase())}">
+    <div class="card-head"><b>Masala № ${d.num}</b><span class="badge">${GNAME[d.group]}</span></div>
+    <div class="card-body">
+      <div class="case">${esc(d.case)}</div>
+      <div class="diag">Tashxis: ${esc(d.diag)}</div>
+      <ul class="qs">${d.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+      <div class="answers" id="ans-${d.num}">
+        ${d.answers.map((a,i)=>`<div class="ans"><b>Javob ${i+1} — qattiq yozilganidek:</b><p>${esc(a)}</p><button class="btn small copy" onclick="copyAns(${d.num},${i})">📋 Nusxalash</button></div>`).join('')}
+      </div>
+    </div>
+    <div class="card-foot">
+      <button class="btn small primary" onclick="toggleAns(${d.num})">Javoblarni ko‘r / yop</button>
+      <button class="btn small" onclick="markLearned(${d.num})">${isL?'✅ Yodladim':'Yodladim deb belgilash'}</button>
+      <button class="btn small" onclick="markHard(${d.num})">${isH?'⚠️ Qiyin (belgilangan)':'⚠️ Qiyin'}</button>
+      <span class="learned ${isL?'done':''}">${isL?'Yodlangan ✓':''}${isH?' • Qiyin':''}</span>
+    </div></div>`;
+}
+function renderCards(){
+  document.getElementById('cards').innerHTML=DATA.map(cardHTML).join('');
+}
+function toggleAns(n){document.getElementById('ans-'+n).classList.toggle('open');}
+function copyAns(n,i){
+  const t=DATA.find(d=>d.num===n).answers[i];
+  navigator.clipboard.writeText(t).then(()=>alert('Nusxalandi!'));
+}
+function markLearned(n){
+  if(learned.includes(n)) learned=learned.filter(x=>x!==n); else {learned.push(n); hard=hard.filter(x=>x!==n);}
+  save(); renderCards(); applyFilter();
+}
+function markHard(n){
+  if(hard.includes(n)) hard=hard.filter(x=>x!==n); else hard.push(n);
+  save(); renderCards(); applyFilter();
+}
+function applyFilter(){
+  const q=document.getElementById('q').value.toLowerCase().trim();
+  const g=document.getElementById('gf').value;
+  document.querySelectorAll('.card').forEach(c=>{
+    const okQ=!q||c.dataset.search.includes(q);
+    const okG=!g||c.dataset.group===g;
+    c.style.display=(okQ&&okG)?'':'none';
+  });
+}
+function filterGroup(id){
+  document.getElementById('gf').value=id;
+  switchTab('cards'); applyFilter();
+  document.getElementById('cards').scrollIntoView({behavior:'smooth'});
+}
+function switchTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  ['cards','bydisease','write','flash','exam','cheat'].forEach(x=>document.getElementById('tab-'+x).style.display=(x===t?'':'none'));
+  if(t==='flash') renderFlash();
+  if(t==='cheat') renderCheat();
+  if(t==='bydisease') renderByDisease();
+  if(t==='write') renderWrite();
+}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('gf').addEventListener('change',applyFilter);
+document.getElementById('expandAll').addEventListener('click',()=>document.querySelectorAll('.answers').forEach(a=>a.classList.add('open')));
+document.getElementById('collapseAll').addEventListener('click',()=>document.querySelectorAll('.answers').forEach(a=>a.classList.remove('open')));
+
+// Flashcard
+let order=[...DATA], fIdx=0, flipped=false;
+function renderFlash(){
+  const d=order[fIdx];
+  document.getElementById('flashPos').textContent=`${fIdx+1} / ${order.length} • № ${d.num} • ${GNAME[d.group]}`;
+  document.getElementById('flashFront').innerHTML=`<h3>Masala № ${d.num}</h3><p>${esc(d.case)}</p><p style="color:var(--muted)"><b>Savollar:</b><br>${d.qs.map(q=>'• '+esc(q)).join('<br>')}</p><p style="margin-top:10px"><b>👉 Tashxisni ichingda ayt, keyin o‘gir.</b></p>`;
+  document.getElementById('flashBack').innerHTML=`<h3>Tashxis: ${esc(d.diag)}</h3>${d.answers.map((a,i)=>`<p style="margin:8px 0"><b>Javob ${i+1}:</b> ${esc(a)}</p>`).join('')}`;
+  document.getElementById('flashInner').classList.remove('flipped'); flipped=false;
+}
+document.getElementById('flashInner').addEventListener('click',()=>{flipped=!flipped;document.getElementById('flashInner').classList.toggle('flipped',flipped);});
+document.getElementById('fFlip').addEventListener('click',()=>{flipped=!flipped;document.getElementById('flashInner').classList.toggle('flipped',flipped);});
+document.getElementById('fNext').addEventListener('click',()=>{fIdx=(fIdx+1)%order.length;renderFlash();});
+document.getElementById('fPrev').addEventListener('click',()=>{fIdx=(fIdx-1+order.length)%order.length;renderFlash();});
+document.getElementById('fShuffle').addEventListener('click',()=>{order=[...DATA].sort(()=>Math.random()-.5);fIdx=0;renderFlash();});
+document.getElementById('fEasy').addEventListener('click',()=>{const n=order[fIdx].num; if(!learned.includes(n))learned.push(n); hard=hard.filter(x=>x!==n); save(); fIdx=(fIdx+1)%order.length; renderFlash();});
+document.getElementById('fHard').addEventListener('click',()=>{const n=order[fIdx].num; if(!hard.includes(n))hard.push(n); save(); fIdx=(fIdx+1)%order.length; renderFlash();});
+
+// Exam
+let exam=[];
+function newExam(){
+  exam=[...DATA].sort(()=>Math.random()-.5).slice(0,3);
+  document.getElementById('examInfo').textContent='Tanlandi: '+exam.map(d=>'№ '+d.num).join(', ');
+  document.getElementById('examList').innerHTML=exam.map((d,i)=>`
+    <div class="card" style="margin-bottom:12px">
+      <div class="card-head"><b>Imtihon ${i+1} — Masala № ${d.num}</b><span class="badge">${GNAME[d.group]}</span></div>
+      <div class="card-body">
+        <div class="case">${esc(d.case)}</div>
+        <ul class="qs">${d.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+        <p style="margin:10px 0 6px;font-weight:700;font-size:13px">✍️ O‘zingning javobingni yoz (qog‘ozga yozganingni shu yerga ham yozsang bo‘ladi):</p>
+        <textarea placeholder="Tashxis + 4-5 ta javobni o‘zing yoz..."></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn small primary" onclick="document.getElementById('ex-ans-${d.num}').style.display='block'">Asl javobni ko‘r (so‘zma-so‘z)</button>
+          <button class="btn small" onclick="markLearned(${d.num})">✅ Yodladim</button>
+        </div>
+        <div id="ex-ans-${d.num}" style="display:none;margin-top:10px">
+          <div class="diag">To‘g‘ri tashxis: ${esc(d.diag)}</div>
+          ${d.answers.map((a,j)=>`<div class="ans"><b>Javob ${j+1}:</b><p>${esc(a)}</p></div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+document.getElementById('newExam').addEventListener('click',newExam);
+
+// Cheat
+function renderCheat(){
+  const rows=DATA.map(d=>`<tr><td><b>№ ${d.num}</b><br><span style="color:var(--muted);font-size:12px">${GNAME[d.group]}</span></td><td>${esc(d.case.slice(0,160))}...</td><td><b>${esc(d.diag)}</b></td></tr>`).join('');
+  document.getElementById('cheatTable').innerHTML=`<tr><th>№</th><th>Kalit belgi</th><th>To‘liq tashxis</th></tr>${rows}`;
+}
+
+// Kasalliklar bo'yicha tartibli
+const GROUP_ORDER=["limfa","kompleks","intoks","mantu","miliar","ochoqli","yallig","tuber","kavernoz","fibroz","sirrotik","alohida"];
+function renderByDisease(){
+  const el=document.getElementById('byDisease');
+  const jump=document.getElementById('diseaseJump');
+  if(jump.options.length<=1){
+    GROUPS.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.name;jump.appendChild(o);});
+    jump.onchange=()=>{if(jump.value){document.getElementById('dis-'+jump.value).scrollIntoView({behavior:'smooth'});}};
+  }
+  el.innerHTML=GROUP_ORDER.map(gid=>{
+    const g=GROUPS.find(x=>x.id===gid);
+    const items=DATA.filter(d=>d.group===gid).sort((a,b)=>a.num-b.num);
+    return `<div id="dis-${gid}" style="margin-bottom:22px;border:1px solid var(--line);border-radius:16px;overflow:hidden">
+      <div style="background:linear-gradient(135deg,#0e7c7b,#1a56db);color:#fff;padding:14px 16px">
+        <b style="font-size:17px">${g.name}</b> <span style="opacity:.85;font-size:13px">• Masalalar: ${g.nums} • ${items.length} ta</span>
+        <div style="margin-top:6px;font-size:13px;line-height:1.6;opacity:.95">${g.mn}<br><span style="opacity:.85">${g.keys}</span></div>
+      </div>
+      <div style="padding:12px">
+        ${items.map(d=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Masala № ${d.num}</b><span class="badge">${GNAME[d.group]}</span></div>
+          <div class="case" style="margin-top:8px">${esc(d.case)}</div>
+          <div class="diag">Tashxis: ${esc(d.diag)}</div>
+          <ul class="qs">${d.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+          <div style="margin-top:8px">
+            ${d.answers.map((a,i)=>`<div class="ans"><b>Javob ${i+1}:</b><p>${esc(a)}</p><button class="btn small copy" onclick="copyAns(${d.num},${i})">📋 Nusxalash</button></div>`).join('')}
+          </div>
+          <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn small" onclick="markLearned(${d.num})">${learned.includes(d.num)?'✅ Yodlangan':'Yodladim'}</button>
+            <button class="btn small" onclick="markHard(${d.num})">${hard.includes(d.num)?'⚠️ Qiyin ✓':'⚠️ Qiyin'}</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Yozish rejimi — katta harf, bitta-bitta, tartib bilan
+let wIdx=0;
+const SORTED=[...DATA].sort((a,b)=>{
+  const ga=GROUP_ORDER.indexOf(a.group), gb=GROUP_ORDER.indexOf(b.group);
+  if(ga!==gb) return ga-gb;
+  return a.num-b.num;
+});
+function renderWrite(){
+  const jump=document.getElementById('wJump');
+  if(jump.options.length===0){
+    SORTED.forEach((d,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`№ ${d.num} — ${GNAME[d.group]}`;jump.appendChild(o);});
+    jump.onchange=()=>{wIdx=+jump.value;renderWrite();};
+  }
+  const d=SORTED[wIdx];
+  document.getElementById('wPos').textContent=`${wIdx+1} / 50 • № ${d.num} • ${GNAME[d.group]}`;
+  jump.value=wIdx;
+  document.getElementById('writeBox').innerHTML=`
+    <div style="border:2px solid var(--teal);border-radius:16px;padding:18px;background:#f0fdfa">
+      <div style="font-size:13px;font-weight:800;color:var(--teal);letter-spacing:.05em">MASALA № ${d.num} — ${GNAME[d.group].toUpperCase()}</div>
+      <div style="font-size:17px;line-height:1.8;margin-top:8px;color:#0f1f33">${esc(d.case)}</div>
+      <div style="margin-top:10px;font-size:15px;color:var(--muted);line-height:1.7"><b>Savollar:</b><br>${d.qs.map(q=>'• '+esc(q)).join('<br>')}</div>
+    </div>
+    <div style="margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:18px">
+      <div style="font-size:13px;font-weight:800;color:var(--muted)">✍️ QOG'OZGA YOZISH UCHUN — TASHXIS (katta yoz):</div>
+      <div style="font-size:19px;font-weight:800;line-height:1.6;margin-top:6px;color:#0f766e">${esc(d.diag)}</div>
+      <div style="margin-top:10px">
+        ${d.answers.map((a,i)=>`<div class="ans" style="font-size:15px"><b>Javob ${i+1} — so'zma-so'z:</b><p style="font-size:16px;line-height:1.8">${esc(a)}</p><button class="btn small copy" onclick="copyAns(${d.num},${i})">📋 Nusxalash</button></div>`).join('')}
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" onclick="markLearned(${d.num})">${learned.includes(d.num)?'✅ Yodlangan':'✅ Yodladim'}</button>
+        <button class="btn" onclick="markHard(${d.num})">${hard.includes(d.num)?'⚠️ Qiyin ✓':'⚠️ Qiyin'}</button>
+      </div>
+    </div>`;
+}
+document.getElementById('wNext').addEventListener('click',()=>{wIdx=(wIdx+1)%SORTED.length;renderWrite();});
+document.getElementById('wPrev').addEventListener('click',()=>{wIdx=(wIdx-1+SORTED.length)%SORTED.length;renderWrite();});
+
+// PWA: service worker + install
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='';});
+document.getElementById('installBtn').addEventListener('click',async()=>{
+  if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
+  else{alert('Chrome menyusi → "Ilovani o\'rnatish" ni bosing. iPhone da: Ulashish → "Bosh ekranga qo'shish".');}
+});
+
+renderGroups(); renderCards(); updateProgress(); newExam();
+</script>
+</body>
+</html>
