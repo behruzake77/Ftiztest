@@ -310,10 +310,21 @@ function updateProgress(){
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function renderGroups(){
   const el=document.getElementById('groups');
-  el.innerHTML=GROUPS.map(g=>`<div class="gcard" onclick="filterGroup('${g.id}')">
+  el.innerHTML=GROUPS.map(g=>`<div class="gcard" data-gid="${g.id}">
     <div style="display:flex;justify-content:space-between;gap:8px"><h4>${g.name}</h4><span class="nums">${g.nums}</span></div>
     <div class="mn">${g.mn}</div><div class="keys">${g.keys}</div></div>`).join('');
+  // Bardoshli bosish: inline onclick o'rniga addEventListener (WebView'da ishonchli)
+  el.querySelectorAll('.gcard').forEach(card=>{
+    card.addEventListener('click',()=>{
+      filterGroup(card.dataset.gid);
+      // faol davlatni ko'rsatish
+      el.querySelectorAll('.gcard').forEach(c=>c.style.borderColor='');
+      card.style.borderColor='var(--teal)';
+      card.style.boxShadow='0 6px 18px rgba(14,124,123,.25)';
+    });
+  });
   const sel=document.getElementById('gf');
+  sel.innerHTML='<option value="">Barcha guruhlar</option>';
   GROUPS.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.textContent=g.name;sel.appendChild(o);});
 }
 function cardHTML(d){
@@ -396,7 +407,18 @@ function applyFilter(){
 function filterGroup(id){
   document.getElementById('gf').value=id;
   switchTab('cards'); applyFilter();
-  document.getElementById('cards').scrollIntoView({behavior:'smooth'});
+  // scrollIntoView ba'zi WebView'larda xato chiqaradi — bardoshli qilamiz
+  try{
+    const cardsEl=document.getElementById('cards');
+    if(cardsEl && cardsEl.scrollIntoView) cardsEl.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    // xatomasa — anuman, filter allaqachon ishga tushdi
+  }
+  const g=GROUPS.find(x=>x.id===id);
+  if(g){
+    const shown=document.querySelectorAll('#cards .card:not([style*="display: none"])').length;
+    toast(`✅ "${g.name}" tanlandi — ${shown} ta masala`);
+  }
 }
 function switchTab(t){
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
