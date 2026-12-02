@@ -341,15 +341,48 @@ function renderCards(){
 function toggleAns(n){document.getElementById('ans-'+n).classList.toggle('open');}
 function copyAns(n,i){
   const t=DATA.find(d=>d.num===n).answers[i];
-  navigator.clipboard.writeText(t).then(()=>alert('Nusxalandi!'));
+  copyText(t);
+}
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;left:50%;bottom:34px;transform:translateX(-50%);background:#0f1f33;color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:opacity .3s;opacity:0;max-width:90vw;text-align:center';
+    document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(window._tt);window._tt=setTimeout(()=>{t.style.opacity='0';},1900);
+}
+function copyText(text){
+  // APK/WebView uchun ishonchli usul: avval navigator.clipboard, bo'lmasa fallback
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast('📋 Nusxalandi!'))
+      .catch(()=>{if(fallbackCopy(text))toast('📋 Nusxalandi!');else toast('⛔ Nusxalash ishlamadi — javobni bosib tanlab nusxalang');});
+  } else {
+    if(fallbackCopy(text))toast('📋 Nusxalandi!');else toast('⛔ Nusxalash ishlamadi — javobni bosib tanlab nusxalang');
+  }
+}
+function fallbackCopy(text){
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;
+    ta.style.cssText='position:fixed;top:-999px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){return false;}
+}
+function rerenderActiveTab(){
+  if(document.getElementById('tab-bydisease').style.display!=='none') renderByDisease();
+  else if(document.getElementById('tab-write').style.display!=='none') renderWrite();
 }
 function markLearned(n){
   if(learned.includes(n)) learned=learned.filter(x=>x!==n); else {learned.push(n); hard=hard.filter(x=>x!==n);}
-  save(); renderCards(); applyFilter();
+  save(); renderCards(); applyFilter(); rerenderActiveTab();
 }
 function markHard(n){
   if(hard.includes(n)) hard=hard.filter(x=>x!==n); else hard.push(n);
-  save(); renderCards(); applyFilter();
+  save(); renderCards(); applyFilter(); rerenderActiveTab();
 }
 function applyFilter(){
   const q=document.getElementById('q').value.toLowerCase().trim();
@@ -507,7 +540,7 @@ let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='';});
 document.getElementById('installBtn').addEventListener('click',async()=>{
   if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
-  else{alert('Chrome menyusi → "Ilovani o\'rnatish" ni bosing. iPhone da: Ulashish → "Bosh ekranga qo'shish".');}
+  else{alert("Chrome menyusi → \"Ilovani o'rnatish\" ni bosing. iPhone da: Ulashish → \"Bosh ekranga qo'shish\".");}
 });
 
 renderGroups(); renderCards(); updateProgress(); newExam();
